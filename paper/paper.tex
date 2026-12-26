@@ -1,0 +1,2738 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=28mm,right=28mm,top=25mm,bottom=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\def\DoNotLoadEpstopdf{}% All figures are drawn in TeX.
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,tikz}
+\usepackage[unicode,hidelinks]{hyperref}
+% Text extraction for the large Latin Modern math delimiters in pdfTeX.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{parenleftBig}{0028}
+  \pdfglyphtounicode{parenrightBig}{0029}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{parenleftBigg}{0028}
+  \pdfglyphtounicode{parenrightBigg}{0029}
+  \pdfglyphtounicode{parenlefttp}{239B}
+  \pdfglyphtounicode{parenleftex}{239C}
+  \pdfglyphtounicode{parenleftbt}{239D}
+  \pdfglyphtounicode{parenrighttp}{239E}
+  \pdfglyphtounicode{parenrightex}{239F}
+  \pdfglyphtounicode{parenrightbt}{23A0}
+\fi
+\hypersetup{pdftitle={The exact complexity of stabilizing continuous-time linear systems by open-loop switching},pdfauthor={Haibo Lu}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand\themainthm{\Alph{mainthm}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{construction}[thm]{Construction}
+\newtheorem{example}[thm]{Example}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ce}{\Sigma^0_1}
+\newcommand{\er}{\exists\mathbb R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\DeclareMathOperator{\co}{conv}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\trace}{tr}
+\DeclareMathOperator{\im}{im}
+\title{The exact complexity of stabilizing continuous-time linear systems by open-loop switching}
+\author{Haibo Lu\\\normalsize Shanghai Institute of Technology}
+\date{2026-12-24}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Given a finite list of rational matrices, can one time-dependent convex
+combination drive every solution of the resulting linear differential
+equation exponentially to zero? We settle the NP-hardness conjecture of
+Vlassis and Jungers. For their graph matrices, we prove NP-completeness and
+determine the optimal growth exponent. A pointwise comparison shows that a
+constant mixture attains it. In general, deciding whether a stabilizing
+constant mixture exists is complete for the existential theory of the reals.
+With at most two constant pieces per period, each using its own mixture, the
+problem is undecidable and complete for the computably enumerable sets. This
+holds even when the dimension and list length are fixed and all off-diagonal
+entries are positive. For unrestricted switching, we give a polynomial-time
+test in the plane and prove completeness for the computably enumerable sets
+in dimension five, with a fixed list length and only one matrix varying.
+\end{abstract}
+
+\section{Introduction}
+
+Vlassis and Jungers \cite[Problem~1]{VJ} ask whether a single
+switching signal can stabilize a continuous-time linear system for
+all initial states. Given rational matrices $A_1,\ldots,A_m$ of
+order $d$, can we choose a Lebesgue measurable coefficient function in
+\begin{equation}\label{eq:system}
+   \dot x(t)=A(t)x(t),\qquad
+   A(t)\in\co\{A_1,\ldots,A_m\},
+\end{equation}
+so that $x(t)\to0$ for every $x(0)\in\R^d$? For this existence
+question we can equivalently require
+$\norm{x(t)}\le C e^{-\gamma t}\norm{x(0)}$ with $C,\gamma>0$.
+By Proposition~\ref{prop:period} we can even require a periodic,
+piecewise constant signal taking values among the listed matrices.
+
+We must choose the signal independently of the initial state.
+Allowing the signal to depend on that state leads to the problems
+studied by Jungers and Mason \cite[Definition~1]{JM} and Lu and
+Zhang \cite[Definition~1]{LZ}. Stability under every signal is a
+stronger requirement.
+
+A constant signal suffices precisely when the polytope contains a
+Hurwitz matrix, one whose eigenvalues all have strictly negative real
+parts. Vlassis and Jungers \cite[Corollary~1]{VJ} proved that deciding
+whether such a matrix exists is NP-hard. In their reduction from
+Independent Set, a Hurwitz matrix exists exactly when the graph
+has an independent set of the required size. They conjectured that
+the same reduction proves NP-hardness for switching in \eqref{eq:system}
+\cite[Conjecture~1]{VJ}. The missing implication is that if the graph
+has no such set, even a time-dependent choice must fail.
+
+\subsection{The graph problem}
+
+Let $G$ be a simple undirected graph on $n$ vertices with adjacency
+matrix $C_G$ and independence number $\alpha(G)$. Write
+$\Delta_n=\{p\in\R^n:p\ge0,\ \one\tr p=1\}$. For an integer
+$j\in\{2,\ldots,n\}$ put $b=1/(j-1)$. The matrices in
+\cite[eq.~(13)]{VJ} and their mixtures are
+\begin{equation}\label{eq:graph}
+    B(e_i),\quad 1\le i\le n,\qquad
+    B(p)=
+    \begin{pmatrix}-I_n&(I_n+C_G)p\\ p\tr&-b\end{pmatrix},
+    \quad p\in\Delta_n .
+\end{equation}
+Let $\Phi_A(t)$ be the fundamental matrix with initial value $I$.
+We write $\lambda$ for the infimum of
+$\limsup_{t\to\infty}t^{-1}\log\norm{\Phi_A(t)}$ over all admissible
+signals. With free holding times the following result applies both
+to the listed matrices and to their convex hull.
+
+\begin{mainthm}\label{th:A}
+For \eqref{eq:graph} the optimal exponent is
+\[
+   \lambda=\frac{-1-b+\sqrt{(1-b)^2+4/\alpha(G)}}2 .
+\]
+The constant distribution uniform on a maximum independent set attains
+this value in the hull. A stabilizing signal exists exactly when
+$\alpha(G)\ge j$. The decision problem on this family is NP-complete.
+\end{mainthm}
+
+Thus switching succeeds on these instances exactly when a constant
+choice does. This proves the conjecture of Vlassis and Jungers
+\cite[Conjecture~1]{VJ}. For the initial state $(0,1)\in\R^n\times\R$,
+the last coordinate under any signal is bounded below at every time
+by that for the optimal constant choice, even when $\lambda=0$.
+We can replace $I_n+C_G$ by a symmetric matrix $M$ in this comparison.
+The entries of $M$ may be negative provided
+$\min_{p\in\Delta_n}p\tr Mp\ge0$.
+
+\subsection{How much time dependence is needed?}
+
+For general matrices, how does the decision problem change if we
+allow the signal to switch during a period? We count the constant
+intervals, or \emph{pieces}, in a period. Each has a freely chosen
+positive duration. In a \emph{convexified} period we may choose a
+different point of the convex hull for each piece. The bound $k$ on
+the number of pieces is independent of the number of input matrices.
+A matrix is \emph{Metzler} if its off-diagonal entries are nonnegative
+and \emph{strictly Metzler} if they are positive.
+
+We write $\er$ for the class of problems polynomial-time many-one
+reducible to the existential theory of the reals. A problem is
+$\ce$-complete if it is computably enumerable and every computably
+enumerable set reduces to it by a computable many-one map. Such a
+problem is undecidable, although there is a procedure that halts
+on precisely the positive inputs.
+
+\begin{mainthm}\label{th:B}
+For rational input the existence of a stabilizing period of one
+convexified piece is $\er$-complete. This one-piece problem is decidable in
+polynomial time if either $m$ or $d$ is fixed. For every fixed $k\ge2$ the
+problem with at most $k$ convexified pieces is $\ce$-complete, even
+with both $d$ and $m$ fixed. In the latter reduction all generators
+are strictly Metzler with spectral abscissa zero. All but one are
+fixed and commute with one another. On these inputs the answer agrees
+with unrestricted free switching.
+\end{mainthm}
+
+In the reduction we use the second piece to test the effect of the
+first. A long hold of one generator, the \emph{return}, approximates a rank-one
+projection $uf$, where $f$ is a row and $fu=1$. For a product $X$
+of the other flows, the only possible nonzero eigenvalue of $ufX$
+is $fXu$. Each finite return is a convex combination of $I$ and
+$uf$. We show that if $fXu\ge1$ for every such $X$, then $fWu\ge1$
+for every product $W$, however often the return occurs. When the
+other generators commute, we can realize their product in a single
+convexified hold. We encode integers in its duration and weights using
+the Diophantine representation theorem \cite[Theorem~8.3]{DPRM}
+and a quantitative rounding argument.
+
+\subsection{Fixed dimensions and arbitrary holding times}
+
+The dimension in the two-piece reduction depends on a universal
+polynomial. If we allow arbitrarily many pieces per period, five
+dimensions suffice for undecidability. A \emph{proper cone} is a
+closed, convex, pointed cone with nonempty interior. Invariance
+means invariance under all positive-time flows of the listed generators.
+
+\begin{mainthm}\label{th:C}
+For a fixed finite number of rational generators, stabilization by
+a single signal is $\ce$-complete in dimension five. The generators
+can be taken to be $P-I$ with $P$ a projection of rank three or one.
+Only one rank-one projection varies, with fixed image and entries
+quadratic in a bounded rational parameter. All flows preserve an explicit
+proper cone. In dimension six the problem is $\ce$-complete for a
+fixed finite number of strictly Metzler generators.
+
+In both reductions the traceless parts generate the full Lie algebra
+of traceless matrices. No constant mixture is Hurwitz, and
+$\lambda=0$ on negative instances. Each reduction works unchanged
+for listed and convexified controls, with free time, any fixed positive
+minimum dwell time, or any fixed sampling period with a fixed positive
+minimum number of samples per hold. Timing parameters are computable
+for the complexity statements.
+\end{mainthm}
+
+In free time, even the promise $\lambda\le-1$ or $\lambda=1$
+leaves an undecidable problem on a separate family of order five
+(Theorem~\ref{th:gap}). In the plane we give a polynomial-time
+test for free switching. Thus the least dimension in which free
+switching is undecidable for general rational lists lies between
+three and five. The reduction fixes the list length but does not
+determine this dimension for two modes.
+
+How can a continuous flow simulate a discrete computation when
+every step can be interrupted and every finite transition of
+\eqref{eq:system} is invertible? We first encode the computation
+by invertible planar matrices acting on lines. Quartz, Shevchenko,
+De Sterck and Liu \cite[Section~5.1]{Q} use periodic digits and a
+divisibility test in their work on planar matrix mortality. We adapt
+their representation and the arithmetic of \cite{Four} to matrices
+with positive determinant and prescribed eigenvalues. To control
+a quadratic form near a given line, we need estimates in the usual
+real metric even for incomplete operations.
+
+We use three coordinates for a symmetric $2\times2$ matrix $X$ and
+two for a vertex of a polygon. Along the edges we implement the
+planar operations on a column $\zeta$ by storing $X=\zeta\zeta\tr$. For a
+row $h$ the linear functional $X\mapsto hXh\tr$ then gives
+$(h\zeta)^2$. After a jump to an unintended vertex, the least eigenvalue
+of $X$ at the final readout has a positive lower bound uniform over
+all continuations. We use $hXh\tr\ge\lambda_{\min}(X)\norm h^2$
+to bound the readout. For an indefinite quadratic form we also control the mixed
+entry relative to a diagonal entry through every circuit after the
+last jump. These estimates cover all subwords arising
+from finite holds. By pairing each word with its reversal we rule
+out stabilization by any constant mixture in Theorem~\ref{th:C},
+even on positive instances.
+
+\paragraph{Organization.}
+Section~\ref{sec:finite} reduces stabilization to a test on finite
+products. Section~\ref{sec:graph} proves Theorem~\ref{th:A} by
+comparing trajectories. Sections~\ref{sec:constant} and \ref{sec:two}
+prove Theorem~\ref{th:B} and introduce the scalar test for a return.
+Section~\ref{sec:plane} gives the planar algorithm. We encode
+computations by planar products in Section~\ref{sec:digits} and
+realize these products by projections in Section~\ref{sec:polygon}.
+Section~\ref{sec:five} combines the projections with the scalar test
+to prove Theorem~\ref{th:C} and the exponent gap.
+Appendix~\ref{sec:program} gives the integer simulation used in
+Section~\ref{sec:digits}. Appendix~\ref{sec:example} illustrates the
+projection inequalities on a rational polygon.
+
+\paragraph{Conventions and notation.}
+We use real column vectors, Euclidean norms and the induced operator
+norms. The transition from $s$ to $t$ is $\Phi_A(t,s)$, with
+$\Phi_A(t)=\Phi_A(t,0)$. We denote the standard basis vectors by
+$e_i$, the all-ones column by $\one$, the spectral abscissa by
+$s(A)$ and the spectral radius by $\rho(X)$. Products act from
+right to left. We list instructions in chronological order. The
+empty product is $I$. We encode rational data in binary. Finite
+lists are nonempty and may contain repetitions.
+
+\section{Finite products and strict stabilization}\label{sec:finite}
+
+A strict contraction at the end of an admissible finite word
+suffices for stabilization. Since strict contraction persists
+under approximation, we can use real durations in proofs and a
+countable search for positive instances. Finite products also
+determine the optimal exponent, even when it is zero as in some
+graph instances and in the reductions.
+
+\begin{defn}\label{def:holds}
+For a list $\A=(A_1,\ldots,A_m)$, a \emph{hold} is the transition
+$e^{tB}$ over a constant interval of duration $t>0$.
+Listed holds use $B\in\A$, and convexified holds use $B\in\co\A$.
+A word $W=e^{t_rB_r}\cdots e^{t_1B_1}$ has duration $T(W)=\sum_i t_i$.
+In free time we allow all measurable signals with values in the
+indicated set. With minimum dwell $\tau>0$ we concatenate holds of
+length at least $\tau$, allowing a final infinite hold. On a grid of
+step $\gamma>0$ durations are integer multiples of $\gamma$ of at
+least $h$ steps, where $h\ge1$ is fixed. We use $\lambda$ as in the
+introduction for each specified control and timing class.
+\end{defn}
+
+Listed and convexified controls have the same optimal exponent in
+free time. We make no such identification on a grid or under a
+minimum dwell constraint.
+
+\begin{prop}\label{prop:period}
+In each class of Definition~\ref{def:holds},
+\begin{equation}\label{eq:rate}
+ \lambda=\inf_{T(W)>0}\frac{\log\norm W}{T(W)}
+         =\inf_{T(W)>0}\frac{\log\rho(W)}{T(W)}
+\end{equation}
+over the corresponding finite words. In free time both control sets
+give the same value. A single signal driving every state to zero
+exists if and only if $\lambda<0$, equivalently if some allowed word
+has spectral radius less than one.
+\end{prop}
+
+\begin{proof}
+Let $L=\max_i\norm{A_i}$. On an interval of length $\delta$ the
+transition differs from $I+\int A$ by at most
+$L^2\delta^2 e^{L\delta}/2$, by the iterated integral series. The
+average of $A$ belongs to the hull. Holding the listed matrices for
+the proportions of this average gives the same first two terms.
+On $N$ equal intervals covering $[0,T]$, telescoping the products
+and using $\norm{\Phi_A(t,s)}\le e^{L(t-s)}$ bounds the total error by
+\begin{equation}\label{eq:error}
+                        L^2 T^2 e^{LT}/N .
+\end{equation}
+In particular each free endpoint belongs to the closure of the listed
+endpoints at the same time.
+
+Let $\mu$ and $\nu$ be the two infima in \eqref{eq:rate}, in that
+order. We have $\nu\le\mu$. Repeating $W$ gives exponent
+$\log\rho(W)/T(W)$ by the spectral radius formula and the bounded
+transitions within a period. Thus $\lambda\le\nu$.
+Every free endpoint has norm at least $e^{\mu T}$ by \eqref{eq:error},
+using even the listed infimum. With time constraints the same bound
+holds at the ends of completed holds, an unbounded sequence of times.
+A final infinite hold can be subdivided at admissible lengths. Hence
+$\lambda\ge\mu$ in each case, with the asserted equality between the
+two free infima.
+
+If all states tend to zero under one signal, the images of a basis
+tend to zero together. All sufficiently late endpoints have norm less than one, including
+endpoints at completed holds. By \eqref{eq:error}
+or directly, a finite word has this property. Conversely, repetition
+of a word of spectral radius less than one gives an exponential bound
+for every state.
+\end{proof}
+
+When the number of pieces is bounded, we test the spectral radius
+of the period itself. Taking a power to obtain a contraction in norm
+may exceed the bound on the number of pieces.
+
+\begin{cor}\label{cor:search}
+For computable timing parameters, strict stabilization in each class
+of Definition~\ref{def:holds} is computably enumerable. The same holds
+if we prescribe an upper bound on the number of pieces per period.
+In free time $\lambda<c$ for
+rational $c$ reduces to stabilization by replacing every $A_i$ by
+$A_i-cI$.
+\end{cor}
+
+\begin{proof}
+Enumerate words with positive rational durations in free time, rational
+durations certified strictly above the computable minimum for dwell, or allowed integer
+lengths on a grid. Rational weights are dense in the simplex.
+A strict success persists under these approximations, including a
+small increase of a hold at the minimum. For each enumerated $W$,
+test in parallel $\norm{W^q}<1$ for positive integers $q$. Matrix
+exponentials admit certified rational approximations by their series.
+One may test the Frobenius norm instead, since $W^q\to0$ exactly when
+$\rho(W)<1$. Interleaving the searches proves the assertion without
+requiring a decision at equality. The scalar shift multiplies every
+endpoint by $e^{-cT}$.
+\end{proof}
+
+\section{A comparison for the graph matrices}\label{sec:graph}
+
+For the graph matrices \eqref{eq:graph}, write the state as
+$(x,y)\in\R^n\times\R$. The last equation,
+$\dot y=p(t)\tr x-by$, suggests comparing the last coordinates
+for different signals. We eliminate $p(t)\tr x$ by differentiating
+a quadratic expression. In the resulting equation for $y(t)^2$,
+the term $e^{-2bt}$ is independent of the signal. The other terms
+involve a quadratic form along the trajectory and its integral
+against a nonnegative kernel.
+
+\subsection{Pointwise comparison and the optimal exponent}
+
+We allow any symmetric matrix $M$ in place of $I_n+C_G$ and two
+possibly different decay rates. Set
+\begin{equation}\label{eq:arrow}
+   B(p)=\begin{pmatrix}-aI&Mp\\p\tr&-b\end{pmatrix},
+   \qquad a\ge b>0,\qquad h=\min_{p\in\Delta_n}p\tr Mp .
+\end{equation}
+Write $p_*$ for any minimizer. A Schur complement gives
+\begin{equation}\label{eq:char}
+ \det(zI-B(p))=(z+a)^{n-1}\big((z+a)(z+b)-p\tr Mp\big).
+\end{equation}
+Thus a Hurwitz mixture exists exactly when $h<ab$. To prove that
+this condition is necessary for switching, we need only consider
+$h\ge ab$. The rate comparison holds more generally for $h\ge0$.
+
+\begin{prop}\label{prop:comparison}
+Suppose $h\ge0$. Starting from $(x,y)=(0,1)$ under $B(p(t))$,
+for every measurable $p(t)\in\Delta_n$ we have
+\begin{equation}\label{eq:point}
+   y(t)\ge y_*(t)>0\qquad(t\ge0),
+\end{equation}
+where the star denotes the trajectory for the constant $p_*$.
+The optimal free exponent is
+\begin{equation}\label{eq:opt}
+   \lambda=s(B(p_*))=\tfrac12\big(-a-b+\sqrt{(a-b)^2+4h}\big).
+\end{equation}
+For arbitrary symmetric $M$ the free stabilization criterion is $h<ab$.
+\end{prop}
+
+\begin{proof}
+We first express $x=Mz$, taking $\dot z=-az+p(t)y$, $z(0)=0$.
+This identity follows by uniqueness and requires no inverse of $M$.
+Write $r=\one\tr z$, $q=z\tr Mz$. By symmetry,
+\[
+   \dot q=-2a q+2yp\tr Mz,\qquad
+   (y^2-q)'=-2b(y^2-q)+2(a-b)q
+\]
+almost everywhere. Integration yields
+\begin{align}
+  r(t)&=\int_0^t e^{-a(t-s)}y(s)\,ds,\label{eq:mass}\\
+  y(t)^2&=e^{-2bt}+q(t)+2(a-b)\int_0^t e^{-2b(t-s)}q(s)\,ds .
+       \label{eq:energy}
+\end{align}
+Up to and including a possible first zero of $y$, we have
+\[
+       z(t)=\int_0^t e^{-a(t-s)}p(s)y(s)\,ds\ge0 .
+\]
+If $z\ne0$, then $z/r\in\Delta_n$, so $q\ge hr^2\ge0$.
+The bound holds also for $z=0$. Equation~\eqref{eq:energy}
+excludes a first zero. For the constant choice $z_*=p_*r_*$, so
+$q_*=hr_*^2$.
+
+On $[0,T]$ let $c=\min y/y_*>0$. Then $r\ge c r_*$ by
+\eqref{eq:mass}, and $q\ge c^2q_*$. By \eqref{eq:energy},
+\[
+      y(t)^2\ge c^2 y_*(t)^2+(1-c^2)e^{-2bt}.
+\]
+At a minimizing time this implies $c\ge1$, proving \eqref{eq:point}.
+
+For the constant control $p_*$ the pair $(r_*,y_*)$ solves
+\[
+    \dot r_*=-ar_*+y_*,\qquad \dot y_*=hr_*-by_*,
+    \qquad (r_*(0),y_*(0))=(0,1).
+\]
+For $h>0$ let $\lambda_+>\lambda_-$ be the roots of the quadratic
+factor $(z+a)(z+b)-h$ in \eqref{eq:char} at $p_*$. The coefficient
+of $e^{\lambda_+t}$ in $y_*$ is
+$(-b-\lambda_-)/(\lambda_+-\lambda_-)>0$.
+If $h=0$, then $y_*=e^{-bt}$. This gives the lower bound in
+\eqref{eq:opt}. The constant choice gives equality, also for the
+listed infimum by Proposition~\ref{prop:period}. Finally $h<ab$
+always supplies a Hurwitz matrix by \eqref{eq:char}, even if $h<0$.
+When $h\ge ab$, \eqref{eq:opt} excludes stabilization.
+\end{proof}
+
+For the graph matrices we can evaluate the quadratic minimum
+explicitly. We count each edge of the complementary graph once.
+
+\begin{proof}[Proof of Theorem~\ref{th:A}]
+For $M=I_n+C_G$ and $a=1$, the Motzkin--Straus theorem
+\cite[Theorem~1]{MS} on the complement gives
+\begin{equation}\label{eq:ms}
+ h=1-2\max_{p\in\Delta_n}\sum_{\{i,k\}\in E(\overline G)}p_i p_k
+   =1/\alpha(G).
+\end{equation}
+Indeed the clique number of $\overline G$ is $\alpha(G)$, and
+uniform mass on such a clique gives equality. By
+Proposition~\ref{prop:comparison}, strict stabilization is equivalent
+to $1/\alpha(G)<1/(j-1)$, or $\alpha(G)\ge j$ by integrality.
+At $\alpha(G)=j-1$ the quadratic factor $(z+1)(z+b)-h$
+has roots $0$ and $-1-b$. Solving for $y_*$ in this case gives
+\[
+               y(t)\ge y_*(t)=\frac{1+b e^{-(1+b)t}}{1+b}.
+\]
+The graph and $j$ specify the list in polynomial time. Independent
+Set is NP-complete by complementing Clique
+\cite[Main Theorem, problem~3]{Karp}. Independent Set instances
+with $j<2$ or $j>n$ are trivial. Within the indicated range,
+$j$ independent vertices certify a positive answer. Both $G$ and
+$j$ can also be read off the list in \eqref{eq:graph}.
+\end{proof}
+
+The same complexity holds throughout the symmetric class, even though
+a general quadratic minimizer need not be uniform on its support.
+
+\begin{cor}\label{cor:symmetric}
+For rational data in \eqref{eq:arrow}, both the constant choice and
+the free switching problems are NP-complete.
+\end{cor}
+
+\begin{proof}
+Let $S$ be the support of a minimizer. Differentiation along the
+directions $e_i-e_k$, $i,k\in S$, gives a solution of
+\[
+          v\ge0,\quad \one\tr v=1,\quad M_{SS}v=c\one .
+\]
+Any two solutions satisfy $c=(v')\tr M_{SS}v=c'$ by symmetry, so
+$c=h$. This nonempty bounded rational polytope has a vertex with
+polynomial bit length by Cramer's rule. Its extension by zero is a
+short witness to $h<ab$ on positive inputs. Both problems are
+NP-hard by Theorem~\ref{th:A} and the equivalence of the two
+criteria on the graph instances \eqref{eq:graph}.
+\end{proof}
+
+\subsection{Listed periods and the cost of a minimum dwell}
+
+An independent set of the required size gives a short stabilizing
+period using only listed matrices. Attaining the optimal exponent
+is a separate question.
+
+\begin{cor}\label{cor:j}
+If $\alpha(G)\ge j$, a shortest stabilizing listed period in number
+of pieces has $j$ pieces. One can use the vertices of any independent
+$j$-set in any order, each for $1/(16j^2(j-1))$ units of time.
+\end{cor}
+
+\begin{proof}
+Put $M=I_n+C_G$. Let $S$ be the set of distinct vertices used
+by a stabilizing listed period. The coordinates indexed by $S$ and the last
+coordinate form an autonomous subsystem for $G[S]$ with the same
+$b$. It too must be stable. By Proposition~\ref{prop:comparison}
+and \eqref{eq:ms}, $1/\alpha(G[S])<b$. Thus $|S|\ge\alpha(G[S])\ge j$,
+and each vertex in $S$ requires at least one piece. Conversely let $p$ be uniform on the
+chosen $j$-set and put
+\[
+    c=(b-1/j)/2,\qquad d_0=\binom{Mp+c\one}{1},\qquad T=c/8 .
+\]
+Then $B(p)d_0=-c\one$, $d_0>0$ and $\norm{d_0}_\infty\le5/4$.
+For the specified period of duration $T$ with transition $W$,
+$\int_0^T A(t)\,dt=TB(p)$. Since $\norm{B(e_i)}_\infty\le2$,
+the single-interval estimate in the proof of
+Proposition~\ref{prop:period} gives
+$\norm{W-I-TB(p)}_\infty\le 2T^2e^{2T}$.
+As $2T\le1/16$, we obtain
+\[
+ Wd_0\le d_0-cT\one+\tfrac52 e^{2T}T^2\one<d_0 .
+\]
+Here $e^{2T}\le16/15$. Each flow is nonnegative, as is seen by
+adding a scalar matrix to the generator before exponentiating.
+Thus $W$ contracts in the norm $\max_i|x_i|/(d_0)_i$.
+\end{proof}
+
+Even on a maximum independent set, the duration of each hold matters
+for the rate. Let $\lambda_\Delta$ be the optimal listed exponent
+with minimum dwell $\Delta$.
+
+\begin{prop}\label{prop:dwell}
+For each graph instance with $\alpha(G)\ge2$ there exist $c,C>0$
+such that
+\[
+         c\Delta^2\le\lambda_\Delta-\lambda\le C\Delta^2
+                         \qquad(0<\Delta\le1).
+\]
+In free time, with no positive minimum dwell prescribed, there
+exists a listed signal with finitely many switches on each bounded
+interval such that $\norm{\Phi_A(t,s)}\le K e^{\lambda(t-s)}$
+for all $t\ge s\ge0$ and some $K$.
+\end{prop}
+
+\begin{proof}
+We give a lower bound on the loss in each hold and then construct
+periods whose first two orders agree with the constant flow.
+
+\textbf{Step 1. Growth after shifting by $\lambda$.}
+Set $\alpha=\alpha(G)$, $h=1/\alpha$, $u=1+\lambda$ and
+$v=b+\lambda$. Then $u\ge v>0$ and $uv=h$. Let $M=I_n+C_G$ and take $p_*$ uniform
+on a maximum independent set. The vector $d_*=(Mp_*,u)$ is strictly
+positive by maximality, and $B(p_*)d_*=\lambda d_*$. After removing
+$e^{\lambda t}$ from the trajectory starting at $d_*$, write the
+state as $(Mz,y)$, where
+\[
+    \dot z=-uz+py,\quad \dot y=p\tr Mz-vy,\qquad (z(0),y(0))=(p_*,u).
+\]
+Positivity gives $z\ge0$, $y>0$. As in \eqref{eq:energy}, with
+$r=\one\tr z$, $q=z\tr Mz$ and $w=y^2-q$ we have
+\[
+ q\ge hr^2,\qquad \dot w=-2vw+2(u-v)q,\qquad w(0)=u(u-v).
+\]
+Put $g=\sqrt w$, $\omega=\sqrt{1-v/u}$, $H=r+\omega g/(2v)$.
+For $u>v$, $g>0$ and
+$\dot g+2vg=vg+(u-v)q/g\ge2uv\omega r$. The inequality still
+holds for $u=v$ since $g=\omega=0$. Using $\dot r=y-ur$ and
+$v^2/h+\omega^2=1$ gives
+\begin{equation}\label{eq:H}
+ \dot H\ge y-vr-\omega g\ge y-\sqrt{hr^2+g^2}
+             \ge(q-hr^2)/(2y).
+\end{equation}
+
+\textbf{Step 2. Accumulation over holds.}
+On a hold of length $l\le1$ with $p=e_i$, start the clock at zero
+and denote initial values by $z_0,y_0$. Then
+$z(t)=e^{-ut}(z_0+a(t)e_i)$ with $a'(t)=e^{ut}y(t)\ge y_0$
+and $a(0)=0$. The quadratic
+\[
+      F(x)=(z_0+xe_i)\tr(M-h\one\one\tr)(z_0+xe_i)
+\]
+is nonnegative on $x\ge0$ and has leading coefficient $1-h>0$.
+At its minimum $x_0$ on the half-line we get
+$F(x)\ge(1-h)(x-x_0)^2$ for $x\ge0$. By the variance identity,
+\[
+ \int_0^l(q-hr^2)\,dt
+ \ge\frac{e^{-2u}(1-h)}{2l}\int_0^l\!\int_0^l
+                      (a(t)-a(s))^2\,ds\,dt
+ \ge \frac{e^{-2u}(1-h)}{12}y_0^2 l^3.
+\]
+Since $M_{ik}\le1$, $\dot y\le r\le y/\sqrt h$.
+Hence $y(t)\le e^{1/\sqrt h}y_0$ on this hold.
+Also $H\le(h^{-1/2}+\omega/(2v))y$. Integrating \eqref{eq:H}
+gives $H(l)\ge(1+c_0l^3)H(0)$ with $c_0>0$ independent of the hold.
+By time $T$ we may subdivide the holds into at most
+$N\le1+T/\Delta+T$ intervals of lengths $l_i\le1$. Consequently
+\[
+ \log(H(T)/H(0))\ge\log(1+c_0)\sum_i l_i^3
+                     \ge\log(1+c_0)T^3/N^2 .
+\]
+As $H$ is bounded above by a constant times $y$, division by $T$
+and passage to the limit give
+$\lambda_\Delta-\lambda\ge\log(1+c_0)\Delta^2/(1+\Delta)^2$.
+
+\textbf{Step 3. A symmetric order of the holds.}
+Use each of the $\alpha$ selected modes in order and then in reverse,
+for $T/(2\alpha)$ per occurrence. The product $X(T)$ satisfies
+$X'(0)=B(p_*)$ and $X(-T)X(T)=I$. Thus $X''(0)=B(p_*)^2$.
+Since $e^{T B(p_*)}$ is entrywise nonnegative and maps $d_*$
+to $e^{\lambda T}d_*$, its operator norm for the weighted
+maximum norm defined by $d_*$ equals $e^{\lambda T}$.
+By Taylor's formula on $[0,2\alpha]$,
+\[
+                \norm{X(T)}_{d_*}\le e^{\lambda T+C_0 T^3}.
+\]
+Taking $T=2\alpha\Delta$ proves the upper bound. For the free-time
+assertion concatenate cycles with $T_k=k^{-1/2}$. The holds shrink
+to zero, but $\sum_k T_k=\infty$, so switching is locally finite.
+Since $\sum_k T_k^3<\infty$, the shifted products over complete
+cycles are uniformly bounded. Any interval $[s,t]$ also meets at
+most two incomplete cycles, whose shifted transitions are bounded
+because their lengths are at most one. This gives the stated bound.
+\end{proof}
+
+\section{The complexity of a constant choice}\label{sec:constant}
+
+For the graph matrices, the weights enter \eqref{eq:char} only
+through a quadratic form. To treat general polytopes we use longer
+directed cycles through a common vertex. These allow us to represent
+polynomials of higher degree with nonnegative edge weights.
+
+\begin{prop}\label{prop:static}
+Existence of a Hurwitz convex combination is $\er$-complete. Hardness
+holds for Metzler matrices with all diagonal entries $-1$.
+\end{prop}
+
+\begin{proof}
+For membership, put $B=\sum p_i A_i$, $p\in\Delta_m$. A symmetric
+$H$ with $H\succ0$ and $-B\tr H-HB\succ0$ exists exactly when
+$B$ is Hurwitz. Necessity follows by integrating
+$e^{tB\tr}e^{tB}$ from zero to infinity, and sufficiency by testing
+on complex eigenvectors. Both definite inequalities have
+polynomial-size existential descriptions using triangular Cholesky
+factors with positive diagonal.
+
+For hardness we use \cite[Proposition~2.6 and Lemma~2.8]{SS} in
+the arXiv numbering. Given an integer polynomial $f$ of degree at
+most six, deciding $\exists x\in\R^n,\ f(x)<0$ is $\er$-complete.
+On the simplex in variables $p=(t,u,v)$ of length $2n+1$ let
+\[
+            F(p)=t^6 f((u-v)/t)
+\]
+with its polynomial extension to $t=0$. A witness $x$ gives a
+witness by normalizing $(1,x^+,x^-)$, where $x=x^+-x^-$.
+Conversely, negativity persists at a point with $t>0$ by continuity.
+
+Choose an integer $K$ strictly larger than the largest absolute
+coefficient of $F$, and positive. In
+\begin{equation}\label{eq:poly}
+       g(p)=(\one\tr p)^6+F(p)/K
+           =\sum_\nu c_\nu p_{i_1(\nu)}\cdots p_{i_6(\nu)}
+\end{equation}
+every monomial of degree six has positive rational coefficient.
+Construct a matrix $W(p)$ with one central vertex and a directed
+cycle of length six through it for each monomial. The five
+intermediate vertices on each cycle are private to that cycle.
+Going out from the center, the weights are $c_\nu p_{i_1(\nu)}$,
+then $p_{i_2(\nu)},\ldots,p_{i_6(\nu)}$. An edge from $j$ to $i$
+contributes to entry $(i,j)$.
+
+For any nonzero eigenvalue $z$, propagation along each cycle
+determines the intermediate entries of an eigenvector from its
+central entry, which must be nonzero. The equation at the center
+is $z^6=g(p)$. Conversely the positive sixth root gives an
+eigenvector by the same recursion. Thus
+\[
+    s\left(\sum_i p_i(W(e_i)-I)\right)=g(p)^{1/6}-1 .
+\]
+The right side is negative exactly when $F(p)<0$ on the simplex.
+All expansions, the graph size and the bit lengths are polynomial
+in the input size since the degree is fixed.
+\end{proof}
+
+Fixing either the list length or the matrix dimension gives a
+polynomial-time test. We will also use this fact in the planar
+algorithm.
+
+\begin{prop}\label{prop:fixed}
+For fixed $m$ or fixed $d$ the problem in Proposition~\ref{prop:static}
+is in polynomial time.
+\end{prop}
+
+\begin{proof}
+With $m$ fixed let $U,V$ be the real and imaginary parts of
+$\det((x+\mathrm i y)I-\sum p_j A_j)$. Use the sentence
+\[
+    \exists p\in\Delta_m\ \ \forall x,y\in\R\quad
+                         x<0\ \lor\ U^2+V^2>0 .
+\]
+Both $U$ and $V$ have degree at most $d$ and can be computed by
+interpolation on $\{0,\ldots,d\}^{m+2}$. The grid size is polynomial
+and determinant bounds after clearing denominators give polynomial
+bit lengths for the evaluations and the interpolation system.
+Renegar's fixed-variable bound as stated in \cite[Theorem~2]{AOW}
+decides a real polynomial sentence with bounded total number of
+variables in polynomial time in its expanded encoding. If $d$ is
+fixed, Carath\'eodory's theorem in $\R^{d^2}$ permits enumeration
+of all sublists of size at most $d^2+1$, to which the first argument
+applies.
+\end{proof}
+
+\section{Two pieces per period}\label{sec:two}
+
+In a two-piece period we can use the second piece to test a single
+matrix coefficient of the first transition. The test relies on a
+rank-one limit. If the coefficient is at least one for every product
+of the other flows, no number of pieces suffices for stabilization.
+We use this argument again for noncommuting generators in
+Section~\ref{sec:five}.
+
+\subsection{A scalar criterion from a rank-one limit}
+
+Let $D_i$ be a finite list of generators and add
+\begin{equation}\label{eq:return}
+      C=b(R-I),\qquad R=uf,\qquad fu=1,\qquad b>0 .
+\end{equation}
+We call $C$ the return generator. For a word $X$ using only
+the $D_i$, the gain $fXu$ is the coefficient of $u$ in $RXu$.
+Idempotence and rank one give
+\begin{equation}\label{eq:id}
+ e^{tC}=e^{-bt} I+(1-e^{-bt})R,\qquad RXR=(fXu)R .
+\end{equation}
+
+\begin{lem}\label{lem:return}
+Suppose $fXu\ge1$ for every word $X$ in the flows of the $D_i$
+with arbitrary positive durations. Then $fWu\ge1$ for every
+endpoint $W$ of a measurable signal in the enlarged hull.
+
+Fix an admissible word $X$ in the flows of the $D_i$. If
+$|fXu|<1$, then $e^{tC}X$ gives a stabilizing period for every
+sufficiently large admissible return time $t$, with all durations
+in $X$ unchanged.
+
+In free time, suppose a word $X$ in the flows of the $D_i$
+satisfies $fXu<1$. Let $X_\theta$ be the word obtained by
+multiplying all durations in $X$ by $\theta$. Then
+$|fX_\theta u|<1$ for some $0<\theta\le1$, so $e^{tC}X_\theta$
+gives a stabilizing period for all sufficiently large $t$.
+
+Suppose an admissible endpoint $X$ of finite duration $T$ satisfies
+$fXu=0$. Here $X$ may already involve the return, including as
+a component of a convexified hold. If we may append arbitrarily
+long returns and repeat the resulting period, then $\lambda\le-b/2$.
+\end{lem}
+
+\begin{proof}
+Expand every return by \eqref{eq:id}. After evaluation between $f$
+and $u$, each summand before weighting is a product of scalars
+$fX_j u$, one from each block separated by a surviving $R$. Empty
+blocks contribute one. This proves the lower bound by convexity
+and then \eqref{eq:error}. The same expansion works for listed
+constrained words if one assumes the bound only for the corresponding
+listed durations, since deleting returns leaves admissible holds.
+
+For the fixed word $X$, continuity of the spectral radius gives
+\[
+       \lim_{t\to\infty}\rho(e^{tC}X)=\rho(RX)=|fXu| .
+\]
+Hence a sufficiently long return works if $|fXu|<1$ and fails
+if $fXu<-1$.
+
+Now suppose $fXu<1$ and time is free. We may take $\theta=1$ if
+$|fXu|<1$. In the remaining case $fXu\le-1$, the map $\theta\mapsto fX_\theta u$ extends
+continuously to $[0,1]$ with $X_0=I$. Since $fu=1$, it vanishes
+at some $\theta\in(0,1)$. We apply the preceding limit to $X_\theta$.
+
+For the last assertion we use only the identity
+$(RX)^2=(fXu)RX=0$, which holds regardless of how $X$ was obtained.
+Consequently
+$\norm{(e^{tC}X)^2}\le K_X e^{-bt}$ by expansion, with $K_X$
+independent of $t$. Taking $t$ to infinity in
+$\log(K_X e^{-bt})/(2(T+t))$ proves the exponent bound.
+\end{proof}
+
+When the $D_i$ commute, $X=\exp(\sum_i t_iD_i)$, where $t_i$
+is the total time spent in mode $i$. Unless all these times vanish,
+the product is a single convexified hold with weights
+$t_i/\sum_j t_j$. If stabilization is possible in free time,
+some word satisfies $fXu<1$ by the first assertion of
+Lemma~\ref{lem:return}. After rescaling its durations if necessary,
+we obtain a stabilizing period consisting of one convexified hold
+and a return. The individual times can still vary independently.
+
+We add one coordinate to ensure that every off-diagonal entry is
+positive. This construction also works for noncommuting lists.
+
+\begin{construction}\label{con:lift}
+Given rational matrices $L_i$ of order $r$, a rational column $v$ and a rational row
+$\ell$ with $\ell v=0$, take, in auxiliary coordinates,
+\begin{equation}\label{eq:lift}
+  D_i=0\oplus(L_i-aI),\quad
+  u=\binom{1}{\eta v},\quad f=(1,\eta\ell),\quad C=uf-I .
+\end{equation}
+In physical coordinates conjugate all generators by
+$S=[\one,e_1-e_{r+1},\ldots,e_r-e_{r+1}]$, using $B\mapsto SBS^{-1}$.
+For all sufficiently large positive integers $a$ and sufficiently
+small positive rational $\eta$ the generators are strictly Metzler
+and $Su,fS^{-1}$ are strictly positive.
+\end{construction}
+
+Indeed $Se_1e_1\tr S^{-1}=\one\one\tr/(r+1)$, so the contribution
+of $0\oplus(-aI)$ to each off-diagonal entry is $a/(r+1)$.
+At $\eta=0$ the column and row become $\one$ and $\one\tr/(r+1)$.
+All choices can be made by rational entry bounds.
+
+For a word $Z$ in the flows of the $L_i$ of total duration $T$,
+the corresponding word $X$ in the $D_i$ satisfies
+\begin{equation}\label{eq:gain}
+                      fXu=1+\eta^2 e^{-aT}\ell Z v .
+\end{equation}
+The gain $fXu$ is strictly positive, as is seen in physical
+coordinates. Its position relative to one is determined by
+$\operatorname{sgn}(fXu-1)=\operatorname{sgn}(\ell Zv)$.
+When only $\ell$ varies, replacing it by
+$\ell/(1+\sum_j|\ell_j|)$ preserves this sign for every $Z$.
+The normalized rows are bounded, so we can choose $a,\eta$ uniformly.
+
+The next example shows how two modes can stabilize a system even
+when no constant mixture works, and why the allowed times matter.
+
+\begin{example}
+Take $D=0\oplus\left(\begin{smallmatrix}-4&-1\\1&-4\end{smallmatrix}\right)$,
+$u=(1,1/4,0)\tr$, $f=(1,0,1/4)$ and $C=uf-I$.\label{ex:sine} The physical pair is
+\[
+  \frac13\begin{pmatrix}-7&2&5\\6&-9&3\\1&7&-8\end{pmatrix},
+  \qquad
+  \frac1{16}\begin{pmatrix}-11&10&5\\4&-8&4\\3&6&-13\end{pmatrix}.
+\]
+Here $fe^{tD}u=1+e^{-4t}\sin(t)/16$. Thus $t=3\pi/2$ and a long
+return suffice. On a listed grid of step $\pi$ all evaluations
+equal one and stabilization fails. For $0<p<1$ the mixture
+$(1-p)D+pC$ has a positive eigenvalue. Indeed
+\[
+     p f((z+p)I-(1-p)D)^{-1}u
+\]
+is continuous for $z\ge0$, tends to zero at infinity and at zero is
+$1+p(1-p)/(16((p+4(1-p))^2+(1-p)^2))>1$. When this scalar equals
+one, the inverse in the expression applied to $u$ is an eigenvector
+of the mixture with eigenvalue $z$. Both endpoints of the segment
+have spectral abscissa zero.
+\end{example}
+
+\subsection{Detecting integers by a strict inequality}
+
+The sine in Example~\ref{ex:sine} can also test whether a duration
+is close to a multiple of $\pi$. With several durations, a small
+rounding error in a large variable can produce a large error in
+a polynomial. We use a bound on this change to weight the residuals.
+
+Fix a computably enumerable complete set $E\subseteq\N$, for instance
+the input numbers accepted by a universal machine. We use the
+Davis--Putnam--Robinson--Matiyasevich theorem in the form
+\cite[Theorem~8.3]{DPRM}. Every computably enumerable relation on
+natural numbers has a representation by a polynomial equation with
+existential natural-number variables. Subtracting the two sides and
+shifting the unknowns gives a fixed integer polynomial $P$ in a
+parameter $e$ and $q$ unknowns such that
+\begin{equation}\label{eq:dprm}
+ e\in E\quad\Longleftrightarrow\quad
+       P(e,n_1,\ldots,n_q)=0\ \text{for some }n_i\in\{1,2,\ldots\}.
+\end{equation}
+This choice determines the fixed sizes in the two-piece reduction.
+The low-dimensional reduction in Sections~\ref{sec:digits}--\ref{sec:five}
+uses a direct simulation instead.
+
+Write $F_e(x_0,\ldots,x_q)$ for the homogenization in the unknowns
+to a fixed degree $\nu\ge1$, so $F_e(1,n)=P(e,n)$. For nonnegative
+variables $x_0,\ldots,x_q,y,y_1,\ldots,y_q$ put
+\begin{equation}\label{eq:round}
+\begin{split}
+ B&=1+\sum_{i=0}^q x_i,\qquad
+ L_e=1+\nu\,2^\nu\sum_\alpha |[x^\alpha]F_e|,\\
+ H_e&=(100L_e B^{\nu+1})^2\bigg(\sum_{i=0}^q\sin^2 x_i
+       +\big((x_0-3)(4-x_0)-y\big)^2\\
+     &\hspace{40mm} + F_e(x)^2+\sum_{i=1}^q(x_i-1-y_i)^2\bigg).
+\end{split}
+\end{equation}
+Here $[x^\alpha]$ denotes coefficient extraction. When $H_e<1$,
+we round each $x_i$ to the nearest multiple $\pi n_i$ of $\pi$.
+The slack terms ensure that $n_0=1$ and $n_i\ge1$ for $i>0$.
+
+\begin{lem}\label{lem:round}
+The inequality $H_e<1$ is feasible exactly when $e\in E$. In that
+case $H_e=0$ is feasible with strictly positive variables.
+\end{lem}
+
+\begin{proof}
+Given a solution of \eqref{eq:dprm}, we obtain $H_e=0$ by taking
+$x_0=\pi$, $x_i=\pi n_i$, $y=(\pi-3)(4-\pi)$ and $y_i=\pi n_i-1$.
+Conversely suppose $H_e<1$. All residuals have modulus less than
+$\epsilon=(100L_eB^{\nu+1})^{-1}$.
+Since $\sin t\ge2t/\pi$ on $[0,\pi/2]$, we have
+$|x_i-\pi n_i|\le(\pi/2)|\sin x_i|\le2\epsilon$ for each $i$.
+The slack inequalities imply $2<x_0<5$ and $x_i>1-\epsilon$ for
+$i>0$, whence $n_0=1$ and $n_i\ge1$.
+
+Both original and rounded coordinates are at most $2B$. Telescoping
+a monomial of degree $\nu$ gives a change of at most
+$2\epsilon \nu(2B)^{\nu-1}$. Therefore
+\[
+  |\pi^\nu P(e,n)|\le \epsilon+
+        2\epsilon \nu(2B)^{\nu-1}\sum_\alpha|[x^\alpha]F_e|<1 .
+\]
+The polynomial value at the integer arguments is an integer, so it
+vanishes.
+\end{proof}
+
+\subsection{Commuting flows for the real variables}
+
+To realize the strict test in \eqref{eq:round} as a matrix
+coefficient, we introduce one more nonnegative time $s$ and use
+\begin{equation}\label{eq:coefficient}
+                          s(H_e-1).
+\end{equation}
+The factor $s$ ensures vanishing at the origin, as required by
+Construction~\ref{con:lift}.
+
+\begin{proof}[Proof of Theorem~\ref{th:B}]
+For one piece the period is stable exactly when its generator is
+Hurwitz. Propositions~\ref{prop:static} and \ref{prop:fixed} give
+the two bounds. For $k\ge2$ membership follows from
+Corollary~\ref{cor:search}. We construct the reduction in two steps.
+
+\textbf{Step 1. Matrix coefficients.}
+Assign a separate time to each variable of \eqref{eq:coefficient}.
+For a variable $t$ the coefficient $e_1\tr e^{tN}e_2=t$ uses
+$N=e_1e_2\tr$ of order two. The coefficient
+$e_2\tr e^{tJ}e_1=\sin t$ uses
+$J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$.
+In each representation all other time generators are zero. Constants
+use dimension one. To multiply two coefficients use tensor products
+of their rows and columns, with generator
+$L_i\otimes I+I\otimes L'_i$ for time $i$. To add coefficients take
+direct sums. These operations preserve commutation across the time
+indices, and every generator has spectrum on the imaginary axis,
+including possibly zero.
+
+Expanding \eqref{eq:coefficient} in the variables and their sines
+therefore gives $\ell_e\exp(\sum_i t_iL_i)v$ with fixed rational
+$L_i,v$ and a rational row $\ell_e$. The finite collection of possible
+monomials is fixed. All dependence on $e$ can be placed in their
+coefficients in $\ell_e$, with bit length polynomial in the bit length
+of $e$ for this fixed polynomial. At zero times $\ell_e v=0$.
+
+\textbf{Step 2. The period.}
+In Construction~\ref{con:lift} use the row
+$\ell=\ell_e/(1+\sum_j|(\ell_e)_j|)$ as described after
+\eqref{eq:gain}. This positive rescaling preserves the sign of
+$\ell_e Zv$ for every $Z$ and allows a common choice of $a,\eta$.
+The physical generators are strictly Metzler. The $D_i$ commute and
+have spectral abscissa zero, as does the return. Only the return
+varies. If $e\in E$, Lemma~\ref{lem:round} and $s>0$ give
+$\ell Zv<0$ for the corresponding commuting product $Z$.
+By positivity in physical coordinates and \eqref{eq:gain},
+$0<fXu<1$. We can therefore combine the commuting holds into
+one convexified hold and append a long return. If $e\notin E$,
+every gain $fXu$ is at least one. Lemma~\ref{lem:return} excludes even
+unrestricted measurable switching. This proves completeness and
+the asserted agreement on the constructed family.
+\end{proof}
+
+For any fixed computable minimum dwell on convexified holds, the
+same two-piece result follows because both $s$ and the return time
+can be arbitrarily large. With listed controls in free time we
+can expand the first hold into the individual commuting modes,
+possibly using more than two pieces.
+
+\section{The free switching problem in the plane}\label{sec:plane}
+
+Example~\ref{ex:sine} gives a positive system of order three for
+which switching succeeds and every constant mixture fails. In
+dimension one the optimal exponent is the smallest generator. In
+dimension two the test depends on whether we can complete a turn
+in one direction. If so, the traces suffice. Otherwise we need only
+test constant mixtures.
+
+Let $Q_i(x)=\det[x\ \ A_ix]$. At a unit vector of angle $\theta$,
+the angular velocity is $Q_i(x)$ in mode $i$. Consider the condition
+\begin{equation}\label{eq:turn}
+  \exists \sigma\in\{-1,1\}\quad\forall x\ne0\quad
+                          \max_i \sigma Q_i(x)>0 .
+\end{equation}
+The choice of index may depend on the line. We use this freedom
+to prescribe a switching word in advance along a single arc.
+
+\begin{prop}\label{prop:plane}
+For a real planar list the free exponent is
+\[
+  \lambda=
+  \begin{cases}
+      \tfrac12\min_i\trace A_i,&\text{if \eqref{eq:turn} holds},\\
+      \min_{i,j,\,0\le p\le1}s((1-p)A_i+pA_j),&\text{otherwise}.
+  \end{cases}
+\]
+The strict decision for rational input takes polynomial time.
+\end{prop}
+
+\begin{proof}
+We prove the strict test first. A scalar shift preserves
+\eqref{eq:turn} and subtracts the same scalar from both sides of
+the asserted formula. Thus all strict thresholds determine the value.
+
+\textbf{Case 1. Condition \eqref{eq:turn} holds.}
+The determinant of a transition is the exponential of the integral
+of the trace, so success requires some mode $A$ of negative trace.
+If $A$ is Hurwitz it suffices. Otherwise its eigenvalues satisfy
+$a\ge0>b$ and $a+b<0$. Follow the oriented projective arc from
+the $a$-eigenline to the $b$-eigenline. A finite subdivision into
+closed subarcs exists, on each of which one chosen mode has speed
+bounded away from zero in the prescribed direction. Indeed, the
+open sets of strict positivity in \eqref{eq:turn} cover the compact
+arc. The traversal times define a finite word $W$ with $W_{11}=0$
+in this eigenbasis. Consequently
+\[
+    \trace(We^{tA})=W_{22}e^{bt}\to0,\qquad
+    \det(We^{tA})=\det(W)e^{(a+b)t}\to0 .
+\]
+For large finite $t$ both eigenvalues have modulus less than one.
+
+\textbf{Case 2. Condition \eqref{eq:turn} fails.}
+Assume a stabilizing signal exists. There are $x,y\ne0$ with
+$Q_i(x)\ge0$ and $Q_i(y)\le0$ for all $i$. If the family has a common real invariant line, it is triangular
+in a common basis. A stable period then gives a strictly negative
+mean on both diagonals. The convex hull of the diagonal pairs
+meets the open negative quadrant on a segment between two listed
+points. Indeed, moving from the mean along $(-1,-1)$ reaches the
+boundary there, and for a degenerate hull the assertion is immediate.
+
+Otherwise $x,y$ are independent. Choosing the sign of $y$ so that
+$\det[x\ \ y]>0$ gives a basis in which every $A_i$ is Metzler.
+Indeed the off-diagonal entries in positions $(1,2)$ and $(2,1)$
+are $-Q_i(y)/\det[x\ \ y]$ and $Q_i(x)/\det[x\ \ y]$, respectively.
+
+For Metzler systems, Blanchini, Colaneri and Valcher
+\cite[Definition~1 and Proposition~1]{BCV} prove that on the
+nonnegative orthant an exponentially stabilizing state feedback
+exists if and only if a single exponentially stabilizing switching
+signal exists. Their signals are piecewise constant with finitely
+many switches on each bounded interval. In dimension two they
+prove that stabilization is equivalent to the existence of a
+Hurwitz convex combination of at most two listed matrices
+\cite[Theorem~1]{BCV}. Their Assumption~1
+requires each mode to be irreducible, and the paragraph following
+it describes the extension by perturbation.
+We give a direct version of their crossing argument in the basis
+just found, allowing individual modes to be reducible.
+
+By Proposition~\ref{prop:period} a stable listed word exists.
+We may take its matrix $W$ to be strictly positive. For each
+off-diagonal position some mode has a positive entry there,
+since otherwise a coordinate axis would be invariant. A product
+using every mode for a positive time is therefore strictly positive
+by nonnegativity and positive diagonals. Appending this product to
+sufficiently many copies of the stable word preserves stability.
+
+Let $x(t)$ start on the interior Perron eigenray of $W$. Both
+coordinates stay positive, and $x(T)=\rho(W)x(0)$ at the end of
+the period. Thus $q(t)=x_2(t)/x_1(t)$ returns to its initial value
+and $g(t)=(\log x_1(t))'$ satisfies
+$\int_0^T g(t)\,dt=\log\rho(W)<0$. On a hold of mode $i$ we have
+$g(t)=g_i(q(t))$, where
+\[
+       g_i(q)=(A_i)_{11}+(A_i)_{12}q,\qquad
+       \dot q=F_i(q)=(A_i)_{21}+(A_i)_{22}q-qg_i(q).
+\]
+By uniqueness, $q$ is constant or strictly monotone on each hold.
+On a constant arc $g_i$ is the spectral abscissa since $(1,q)\tr$
+is a strictly positive eigenvector. On each nonconstant arc change
+variables from time to level, integrating from the lower to the
+higher level in either direction of travel. Summing over these arcs
+gives
+\[
+   \int_{\text{nonconstant arcs}}g(t)\,dt
+       =\int_{\min q}^{\max q}\;
+            \sum_{\text{crossings at }q}\frac{g_i(q)}{|F_i(q)|}\,dq .
+\]
+Each traversal contributes once, even for repeated uses of a mode.
+Away from the finitely many endpoint levels there are as many
+upward as downward crossings by periodicity of $q$. Thus
+\[
+        \sum_{\text{crossings at }q}\frac{F_i(q)}{|F_i(q)|}=0 .
+\]
+At such a level with crossings, index each crossing by $c$ and
+write $i(c)$ for its mode. The weights proportional to
+$1/|F_{i(c)}(q)|$ belong, after normalization, to the polytope
+\[
+         a_c\ge0,\qquad \sum_c a_c=1,\qquad
+         \sum_c a_c F_{i(c)}(q)=0 .
+\]
+Every vertex has at most two positive entries, since there are
+only two equality constraints. For any feasible weights the vector
+$(1,q)\tr$ is an eigenvector of $\sum_c a_c A_{i(c)}$ with
+eigenvalue $\sum_c a_c g_{i(c)}(q)$. This eigenvalue is the spectral
+abscissa by a scalar shift and the Perron theorem. If no pair
+admitted a Hurwitz mixture, this linear function of the weights
+would be nonnegative at every vertex, hence also at the normalized
+crossing weights. Multiplying by $\sum_c 1/|F_{i(c)}(q)|$ gives
+a nonnegative integrand. Each constant arc would also contribute
+a nonnegative amount, contradicting $\log\rho(W)<0$. Conversely
+a Hurwitz mixture suffices by Proposition~\ref{prop:period}.
+
+For each of the two signs in \eqref{eq:turn} we quantify over
+the two real coordinates of $x$ and use a disjunction of $m$
+quadratic tests. This takes polynomial time by the fixed-variable
+bound in \cite[Theorem~2]{AOW}. Each of the $O(m^2)$ pair tests
+takes polynomial time by Proposition~\ref{prop:fixed}.
+\end{proof}
+
+\section{Two planar product problems}\label{sec:digits}
+
+In Case~1 of the proof of Proposition~\ref{prop:plane}, condition
+\eqref{eq:turn} lets us choose a finite sequence of holds to
+traverse a projective arc from one eigenline to the other.
+We now use discrete products of planar matrices to encode
+computations in a higher-dimensional system. We will not assume
+that continuous holds have integer durations.
+
+Write $u=(0,1)\tr$ and represent the line through $(x,y)\tr$
+by $x/y$, with value $\infty$ for $y=0$. Starting from the line
+of $u$, we ask two reachability questions. For the five-dimensional
+part of Theorem~\ref{th:C} we ask whether a product reaches a
+specified line. For the six-dimensional part and the separate gap
+in Theorem~\ref{th:gap}, we need a strict sign change, so we ask
+whether a product reaches a line in a small interval.
+We write $M_w$ for a planar product, with no restriction on the
+order or number of factors.
+
+\begin{lem}\label{lem:planarinput}
+The following reductions use rational planar matrices with eigenvalues
+$1,D$, where $0<D<1$ is a fixed rational. Each list contains $\diag(1,D)$ and
+$M_-=\left(\begin{smallmatrix}1&2(1-D)\\0&D\end{smallmatrix}\right)$
+and preserves
+\begin{equation}\label{eq:exterior}
+                E_R=\{(x,y)\tr:x\ge R|y|\}
+\end{equation}
+for some fixed rational $R>2$.
+\begin{enumerate}
+\item There is a fixed list and a computable sequence of bounded
+rational rows $f_n=(-\xi_n,1)$, $n\ge2$, for which
+$\{n:\exists w,\ f_nM_w u=0\}$ is $\ce$-complete.
+For an effective $B>1$ independent of $n$ and all nonempty words,
+\begin{equation}\label{eq:height}
+             f_nM_w u\ne0\quad\Longrightarrow\quad
+                   |f_nM_w u|\ge B^{-|w|}.
+\end{equation}
+\item For a fixed universal machine with a $\ce$-complete acceptance
+set, $D$ is fixed independently of the input and of $\delta$.
+Given any machine input and any rational $0<\delta\le1/2$, we can
+compute a list whose length is bounded independently of both.
+If the machine accepts the input, some product takes the line
+$0$ to $\delta$. If it never accepts,
+including when it runs forever, every product takes the line $0$
+to $0$ or outside $(-2,2)$. For a fixed input
+the only letter depending on $\delta$ is affine on the projective
+coordinate, with a formula regular also at $\delta=0$.
+\end{enumerate}
+\end{lem}
+
+The equality test in Lemma~\ref{lem:planarinput}(1) alone would
+not give the separation required in part~(2). In both constructions
+we choose $D$ small enough to separate the instructions in the
+usual distance on the real line. In part~(2) we will need to let
+$\delta$ tend to zero with the machine input held fixed.
+
+\subsection{Integers as distances between successive digits}
+
+For a formal variable $P$ write
+\begin{equation}\label{eq:code}
+ z(n)=\frac{P^{n-1}}{1-P^n},\qquad
+ T_a(z)=\frac{z}{1+az}.
+\end{equation}
+In the series for $z(n)$ successive ones are spaced $n$ positions
+apart. A digit is the constant coefficient of the current series.
+For instance, deleting $n-1$ zeros by dividing by $P$ and then
+deleting a one by subtracting one and dividing by $P$ restores
+$z(n)$. The transformations $T_a$ with $P\mid a$ leave a digit
+unchanged and allow us to change the later digits.
+
+Both reductions use the same finite computation, adapted from
+the periodic representation in \cite[Sections~5--6]{Q} and the
+two transfers in \cite{Four}. In Appendix~\ref{sec:program} we
+construct the instruction graph from finite routines. We need
+bounds on the intermediate digits even on branches that fail
+before completing an instruction.
+
+\begin{lem}\label{lem:program}
+There is a fixed finite directed graph with a start vertex and a
+terminal vertex without exits. A state consists of a vertex and a
+power series $z$. Each edge requires a digit $e$ and acts by
+\begin{equation}\label{eq:edge}
+                z\longmapsto T_b\left(\frac{T_a(z)-e}{P}\right),
+                \qquad a,b\in P\mathbb Z[P].
+\end{equation}
+A path is legal if each required digit is the current one. Starting
+at $z(1)$, all legal terminal values are $z(n)$ for $n\ge2$, and
+it is $\ce$-complete to test whether a specified $z(n_*)$ is among
+them. Every digit on a legal prefix, including the next digit at a
+failed test, is in $\{-3,-2,\ldots,3\}$. The series at these vertices
+have representations $N(P)/Q(P)$ with integer coefficients,
+$Q(0)=1$, and an effective uniform bound on the sums of absolute
+coefficients of $N,Q$.
+\end{lem}
+
+Specializing to sufficiently small positive $P$ therefore gives
+$z=e+O(P)$ whenever the formal digit is $e$, uniformly in all
+prefixes. Indeed $|Q(P)-1|$ and $|N(P)-N(0)|$ are at most a fixed
+constant times $P$. This uniformity is needed because the length of
+a successful computation is unbounded.
+
+For Lemma~\ref{lem:planarinput}(1) we leave the terminal vertex
+unchanged. In Lemma~\ref{lem:planarinput}(2) we compare the
+terminal code with the required code before allowing one last map.
+At the former terminal vertex the first move replaces $z$ by
+$(z+z(n_*))/P$. It deletes a zero since $n,n_*\ge2$.
+We then read and delete zero or more further digits $0$ followed
+by a single digit $2$, which takes us to a new vertex.
+The first nonzero coefficient of the sum occurs at degree
+$\min(n,n_*)-1$. It is one if the indices differ and two otherwise.
+In the latter case the completed scan leaves $2z(n_*)$.
+The uniform coefficient bound persists by using the common
+denominator $(1-P^n)(1-P^{n_*})$. This comparison requires no
+knowledge of the index $n$ at which a path arrived.
+
+\subsection{Removing all restrictions on the order of the letters}
+
+We now implement the graph with matrices that may occur in any
+order. Each matrix has an intended input position on the real
+line. If we apply it outside a neighborhood of that position, the
+image lies too far away for any subsequent product to bring it back.
+To prescribe rational eigenvalues we split each edge into four steps.
+
+Take $P=D^4$ for a sufficiently small positive rational $D$.
+Associate to each ordinary vertex $i$ a shift $s_i$, for instance
+$10i+10$ for $i\ge0$. Its physical coordinate is $s_i+z$.
+The positions $s_i+e$ for all possible signed digits are distinct
+and outside $[-4,4]$. For an edge $(a,e,b)$ from $i$ to $j$, start
+with $z_0=z$ and set
+\begin{equation}\label{eq:four}
+ z_r=T_{\beta_r}\left(\frac{T_{\alpha_r}(z_{r-1})-d_r}{D}\right),
+ \qquad
+ \begin{array}{c|rrrr}
+ r&1&2&3&4\\ \hline
+ d_r&e&0&0&0\\
+ \alpha_r&a&-D&-2D&-b/D\\
+ \beta_r&D&2D&b/D&b .
+ \end{array}
+\end{equation}
+Since $\alpha_{r+1}=-\beta_r$, the composition is
+\eqref{eq:edge}. On legal prefixes $T_a(z)-e=O(D^4)$ and hence
+$z_r=O(D^{4-r})$ for $1\le r\le3$, uniformly. Each intermediate
+step is meant to read zero.
+
+For clarity we derive the intermediate coordinate choices. In a
+single step write the input as $x=s+wz$ and the output as
+$x'=s'+w'z'$. Take $w'=w H^2$ with $H>0$.
+In coordinates translated by $s$ at both ends, a matrix for the map,
+before scalar normalization, is
+\begin{equation}\label{eq:chart}
+ \begin{pmatrix}w'&s'-s\\0&1\end{pmatrix}
+ \begin{pmatrix}
+  1-\alpha d&-d\\ D\alpha+\beta(1-\alpha d)&D-\beta d
+ \end{pmatrix}
+ \begin{pmatrix}1&0\\0&w\end{pmatrix},
+\end{equation}
+where $\alpha,d,\beta$ are the parameters of the step. Its
+determinant is $Dw^2H^2$. For eigenvalues $wH,DwH$ we require
+trace $(1+D)wH$, or
+\begin{equation}\label{eq:shift}
+ \frac{s'-s}{w}
+   =\frac{(H-1)(D-H)+d(H^2\alpha+\beta)}
+          {D\alpha+\beta(1-\alpha d)} .
+\end{equation}
+We use this formula on the first three steps. On the fourth the
+denominator vanishes, $d=0$ and $H=1$ gives the required trace
+for any final shift. Dividing \eqref{eq:chart} by $wH$ and undoing
+the translation gives the physical matrix.
+
+The initial chart has parameters $(s,w)=(s_i,1)$. For two
+positive integers $r_0,t_0$ associated to this edge take
+\[
+ H_1=1+Dr_0,\quad H_3=1+D^2t_0,\quad
+ H_2=(H_1 H_3)^{-1},\quad H_4=1 .
+\]
+Then $w=1+O(D)$ at every step. Since $\prod_{r=1}^4 H_r=1$,
+the final chart has $(s,w)=(s_j,1)$.
+The first three denominators in \eqref{eq:shift}, divided respectively
+by $D,D,D^2$, have constant terms $1,2,-2$. The three intermediate
+shifts therefore have limits
+\begin{equation}\label{eq:positions}
+ s_i+e-r_0,\qquad s_i+e-r_0/2,\qquad
+ s_i+e-r_0/2+t_0/2 .
+\end{equation}
+We choose the integers successively so that these limits are outside
+$[-4,4]$ and distinct from each other and from every reserved position
+on every edge. Only finitely many choices are forbidden at each stage.
+An intermediate chart belongs to just one edge.
+
+The initial affine action is $x\mapsto s_{\rm start}+z(1)+x/D$.
+We include $\diag(1,D)$, which fixes zero, and $M_-$, which
+fixes $-2$. For the extra addition and division in
+Lemma~\ref{lem:planarinput}(2) we use four affine steps in translated
+coordinates, first $z\mapsto(z+z(n_*))/D$, then three divisions
+by $D$, with fresh intermediate shifts spaced apart as before.
+The subsequent deletions of digits $0$ and $2$ use \eqref{eq:four}.
+At the new vertex of shift $s'$ the last action is
+\begin{equation}\label{eq:release}
+               x\longmapsto \delta+(x-s'-2z(n_*))/D .
+\end{equation}
+Every affine action of slope $1/D$ uses a matrix of diagonal
+$(1,D)$ and bottom left entry zero.
+
+For a step of \eqref{eq:four}, the intended position $\xi$ is
+the limiting source shift at $D=0$ plus the digit $d_r$.
+For the four affine steps of the comparison and for
+\eqref{eq:release} it is the source shift. The initial action and
+$\diag(1,D)$ have position zero, and $M_-$ has position $-2$.
+With these choices each physical matrix satisfies
+\begin{equation}\label{eq:address}
+           M=\begin{pmatrix}1&-\xi\\0&0\end{pmatrix}+O(D).
+\end{equation}
+This follows from \eqref{eq:chart} since the leading bottom row
+vanishes and $w,w',H\to1$. For \eqref{eq:release} we use
+$z(n_*)=O(D^4)$ uniformly. The finitely many other nonconstant
+chart formulas are rational functions regular at zero after
+cancellation of the specified powers of $D$.
+
+Choose $R$ larger than twice the maximum of $2$ and all absolute
+positions. Enlarge it to contain all correct intermediate values
+strictly between $-R$ and $R$ before the final action.
+For $(1,y)\tr$ in the compact section $x=1$ of $E_R$, the
+leading matrix in \eqref{eq:address} gives $(1-\xi y,0)\tr$
+with $1-\xi y>1/2$. Thus the image lies in the interior of
+$E_R$, and so does the image under the actual matrix for all
+sufficiently small $D$. On the other hand,
+on a bounded input line $(x,1)\tr$ with $|x|\le R$ and
+$|x-\xi|\ge\epsilon>0$, the output has first component bounded
+away from zero and second component $O(D)$. Its line belongs to
+the projective image of $E_R$, irrespective of the sign of the
+first component.
+
+Take $\epsilon$ less than half the minimum spacing between distinct
+positions and less than one. On a legal prefix the physical input lies within
+$O(D)$ of its position, by Lemma~\ref{lem:program},
+\eqref{eq:four} and \eqref{eq:positions}. At an ordinary vertex
+the matching matrices encode exactly the edges that read the actual
+digit. At an intermediate vertex there is just one continuation.
+At zero the initial action and repetitions of the diagonal are
+allowed. Before a successful final action, any use of $M_-$ is
+a wrong choice. Thus the first wrong choice sends the line into
+the invariant exterior, even if it occurs partway through an
+instruction. All the smallness bounds are effective. We can bound
+the remainders by polynomial coefficient sums and try successively
+smaller dyadic $D$ until the finitely many strict bounds hold.
+These estimates are uniform in $n_*$ and on $0\le\delta\le1/2$,
+so the same $D$ works for all inputs and all allowed $\delta$.
+
+\subsection{Separation from the limiting target}
+
+To use the same gain per simulated letter for every target, we
+need a lower bound on nonzero rational evaluations that is uniform
+in the input. An estimate based only on the target denominator
+would deteriorate as the denominator grows.
+
+\begin{proof}[Proof of Lemma~\ref{lem:planarinput}]
+\textbf{(1)}
+Use the graph without the extra comparison. For terminal shift $s$ put
+\[
+          t_n=s+z(n),\qquad \xi_n=1/t_n,\qquad f_n=(-\xi_n,1).
+\]
+Only arrival at the terminal vertex can reach a line near $s$,
+within the fixed separation neighborhood chosen above. Every such
+arrival has coordinate $t_j$ for some $j\ge2$. The numbers $t_j$
+decrease strictly to $s$ and never equal $s$. Thus the equality
+test is precisely that of Lemma~\ref{lem:program}, and enumeration
+of rational words gives membership.
+
+Write $f_\infty=(-1/s,1)$ and $m=|w|\ge1$. There exists an effective
+integer $H>1$ such that
+\[
+   \norm{M_wu}\le H^m,\quad |f_\infty M_wu|\ge H^{-m},
+    \quad \norm{f_n-f_\infty}\le HP^n .
+\]
+Indeed the matrices have a common denominator and the rational
+limiting target is never reached. Enlarging $H$ gives
+$|f_n M_wu|\ge H^{-m-n}$ whenever the value is nonzero, because
+$t_n$ has numerator and denominator of bit length $O(n)$.
+Choose $b_0$ with $H^3P^{b_0}<1/2$. For $n\ge b_0m$ the error
+from using $f_\infty$ is at most $H^{-m}/2$. For $n<b_0m$ use
+$H^{-(1+b_0)m}$. Taking $B=\max(2H,H^{1+b_0})$ proves
+\eqref{eq:height}.
+
+\textbf{(2)}
+Given the input, compute $n_*$ as in \eqref{eq:target} in the
+proof of Lemma~\ref{lem:program}. The machine accepts the input
+if and only if a legal path reaches the terminal vertex with
+code $z(n_*)$. In that case the comparison succeeds and
+\eqref{eq:release} gives $\delta$ exactly. If the machine never
+accepts, no legal path completes the comparison. The initial line
+stays at $0$ under repetitions of the diagonal. After the start
+map, all legal positions lie outside $[-2,2]$. At any stage a
+mismatch sends the line into the invariant exterior. The map
+in \eqref{eq:release} is affine in $\delta$. The number of matrices
+does not depend on the input, since $n_*$ occurs only in coefficients.
+\end{proof}
+
+These are computable reductions. Writing a target code in lowest
+terms may take more than polynomial time in the original machine
+input.
+
+\section{Realizing planar words by projections in dimension five}
+\label{sec:polygon}
+
+Squaring the planar evaluation gives a nonnegative test for equality
+and requires only the three independent entries of a symmetric
+matrix of order two. We add two coordinates for a polygon and embed
+the same three-dimensional space in $\R^5$ at each vertex. Projection to
+the next vertex must perform a prescribed operation. A projection
+to any vertex other than the current one or its successor must
+satisfy a quantitative bound. We need this bound to handle
+arbitrary holding times in Section~\ref{sec:five}.
+
+\subsection{The action on symmetric matrices}
+
+We use coordinates $(t,x)$ with $x\in\R^2$ for a real symmetric
+matrix and write $\LL$ for the positive semidefinite cone. Set
+\begin{equation}\label{eq:lor}
+ X=\begin{pmatrix}t+x_1&x_2\\x_2&t-x_1\end{pmatrix},\qquad
+ \LL=\{(t,x):t\ge\norm x\},\qquad m(X)=t-\norm x .
+\end{equation}
+Thus $t(X)$ is half the trace and $m(X)$ is the least eigenvalue.
+As before, $u=(0,1)\tr$. Let $v=uu\tr$, so $t(v)=1/2$.
+For $\det M>0$ set
+\begin{equation}\label{eq:action}
+      \HH(M)X=\frac{MXM\tr}{\det M}.
+\end{equation}
+This is a representation, unchanged by multiplying $M$ by a
+nonzero scalar. It preserves $\LL$ and its interior. For
+$\zeta=Mu/\sqrt{\det M}$ we have $\HH(M)v=\zeta\zeta\tr$. Thus for any row $f$,
+\[
+        f(\HH(M)v) f\tr=(f\zeta)^2=\frac{(fMu)^2}{\det M}.
+\]
+The linear functional $X\mapsto fXf\tr$ vanishes at $\HH(M)v$
+exactly when $fMu=0$.
+
+We need a sequence of operations that can implement any one planar
+letter or omit it. For a unit vector $d\in\R^2$, $\theta>0$,
+$c=\cosh\theta$ and $s=\sinh\theta$, write
+\begin{equation}\label{eq:boost}
+ H(d,\theta)=\begin{pmatrix}
+                   c&s d\tr\\s d&I+(c-1)dd\tr
+                \end{pmatrix}.
+\end{equation}
+The inverse of this Lorentz boost is $H(-d,\theta)$.
+For example, the diagonal matrix $\diag(E,1)$ with $E>1$ acts
+by the boost $H(e_1,\log E)$ under $\HH$.
+Orthogonal conjugation on symmetric matrices acts orthogonally on
+the two spatial coordinates. Diagonalization now shows that
+$\HH(S)$ is a boost for every nonscalar positive definite symmetric
+$S$. For rational $S$, $c$ and $s d$ are rational by
+\eqref{eq:action}, even when $d$ is irrational.
+
+\begin{lem}\label{lem:optional}
+For a rational planar matrix $M$ with eigenvalues $1,D$ as in
+Lemma~\ref{lem:planarinput}, a bounded number of boosts with rational
+entries can implement either $I$ or $\HH(M)$. There is just one
+edge with two choices, both along $e_1$.
+\end{lem}
+
+\begin{proof}
+Choose a rational eigenbasis $B$ of positive determinant with
+$M=B\diag(1,D)B^{-1}$. We explain how to implement $\HH(B)$ and
+$\HH(B^{-1})$. Up to an overall sign, Gaussian elimination factors
+a rational planar matrix of positive determinant into unit shears
+and positive diagonal matrices. A row addition suffices to obtain a
+nonzero first pivot. The number of factors is bounded independently
+of the entries. For a shear $T$, the matrix $\diag(1,2)^{-1}T$ is
+triangular with distinct positive rational eigenvalues. If it equals
+$P\Lambda P^{-1}$ in a rational eigenbasis, then
+\[
+           P\Lambda P^{-1}=(P\Lambda P\tr)(PP\tr)^{-1}.
+\]
+Both factors are symmetric positive definite. Together with
+$\diag(1,2)$ this implements the shear, omitting scalar factors.
+
+We apply $\HH(B^{-1})$, then either $H(e_1,\log2)$ or
+$H(e_1,\log(2/D))$, followed by $H(-e_1,\log2)$ and $\HH(B)$.
+The two middle operations give $I$ or $\HH(\diag(1,D))$, as
+required.
+\end{proof}
+
+\subsection{A circuit with a prescribed gain}
+
+We concatenate the sequences of Lemma~\ref{lem:optional} in a
+fixed order, one for each planar matrix. The resulting block can
+implement any subsequence, including the empty one. Since a nonzero
+squared evaluation can be very small, we also need a large scalar
+gain. We construct the gain together with the changes of coordinates
+needed to realize it by projections.
+
+At vertex $i$ we store the spatial variable $x$ as $A_i x$ with
+$A_i$ a positive rational diagonal matrix. Here $A_i$ denotes a
+coordinate change local to this construction. On an edge $j\to i$
+whose desired operation is $aH(d,\theta)$ we arrange
+\begin{equation}\label{eq:frame}
+  A_i^{-1}A_j=aI+(\mu-a)dd\tr,\qquad
+               ae^{-\theta}<\mu<ae^\theta .
+\end{equation}
+For the blocks already constructed $A_i=A_j=I$, $a=\mu=1$.
+
+Append four edges to the block. Choose an integer $G>1$ and
+a common rational $e^\theta>G^2$. The operations in chronological
+order are specified by
+\begin{equation}\label{eq:amplify}
+ \begin{array}{c|cccc}
+   &1&2&3&4\\ \hline
+   a&G&G&1&1\\
+   d&e_1&e_2&-e_2&-e_1\\
+   \mu&1/G&1/G&1&1\\
+   A_{\rm destination}&\diag(G,1/G)&I&I&I
+ \end{array}
+\end{equation}
+The conditions in \eqref{eq:frame} hold on all four edges. The
+last two boosts undo the first two, leaving $G^2 I$.
+We use two copies of the augmented block in a circuit of $N$ edges
+based at the root, vertex $0$. Opposite edges then have the same
+set of available operations. This symmetry will let us close the
+polygon construction. At each visit to an optional edge the choice
+is independent of all others, including that on the opposite edge.
+There is a unique last edge into the root. A full circuit acts by
+\begin{equation}\label{eq:circuit}
+                    G^4\HH(M_w),\qquad |w|\le M_0 ,
+\end{equation}
+where $M_0$ is twice the planar list length. We can perform any
+planar word, one letter per circuit, by selecting just that letter
+in the first half and none in the second.
+
+For each $M_w$ in \eqref{eq:circuit}, the map $\HH(M_w)$ multiplies
+both $t$ and $m$ on $\LL$ by at least
+$\sigma_{\min}(M_w)^2/\det M_w$, where $\sigma_{\min}$ denotes
+the least singular value. For $t$ this follows by taking the trace
+in \eqref{eq:action} and using $M_w\tr M_w\succeq\sigma_{\min}(M_w)^2I$.
+For $m$ use $X\succeq m(X)I$. There are only finitely many choices
+in one circuit, so we can choose $G$ such that, for
+$Y=G^4\HH(M_w)X$ and $X\in\LL$,
+\[
+                      t(Y)\ge2t(X),\qquad m(Y)\ge2m(X).
+\]
+Only for Lemma~\ref{lem:planarinput}(1) do we impose the additional
+condition
+\begin{equation}\label{eq:G}
+                       G^4\ge4 B^{2M_0}
+\end{equation}
+using the constant in \eqref{eq:height}, since each planar
+determinant is $D<1$. All these choices are effective.
+
+\subsection{The two extra coordinates}
+
+For a projection at a given vertex, the polygon lets us distinguish
+that vertex and its predecessor from all other sources. Choose a
+centrally symmetric convex $N$-gon with rational vertices
+$p_i$ in cyclic order, no three collinear. For example, take
+$N/2$ distinct rational points on an open semicircle and their
+negatives. Indices are read modulo $N$. For $j=i-1$ write
+$w_i=p_j-p_i$ and choose a rational inward normal $b_i$ to the
+edge, with opposite normals at opposite edges. For $k\ne i,j$,
+\begin{equation}\label{eq:normal}
+    p_k-p_i=\alpha_{ik}w_i+\beta_{ik}b_i,\qquad \beta_{ik}>0 .
+\end{equation}
+The component along $b_i$ vanishes precisely at the two allowed sources.
+Figure~\ref{fig:polygon} shows how the stored matrix should change
+for each source. We seek embeddings $U_k$ and readout maps $V_i$
+such that $V_i U_k$ acts as indicated for $k=i,j$. For a jump from
+any other $k$ we require the indicated lower bound, with $L>0$ as
+large as we please.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=0.88cm,y=0.8cm,font=\small,>=stealth]
+\definecolor{indigoB}{RGB}{0,102,184}
+\definecolor{vermB}{RGB}{191,66,0}
+\draw[thick,gray] (-1,1)--(0,0)--(2,0)--(3,1)--(3,3)--(2,4)--(0,4)--(-1,3)--cycle;
+\foreach \x/\y in {-1/1,0/0,2/0,3/1,3/3,2/4,0/4,-1/3}
+  \fill (\x,\y) circle[radius=1.5pt];
+\draw[indigoB,->,very thick] (2,0)--(0,0) node[midway,below] {$w_i$};
+\draw[indigoB,->,very thick] (2,0)--(2,1) node[above] {$b_i$};
+\draw[vermB,->,thick] (2,0)--(0,4);
+\draw[vermB,thick,dashed] (0,0)--(0,4) node[midway,left] {$4b_i$};
+\node[below left] at (0,0) {$p_j$};
+\node[below right] at (2,0) {$p_i$};
+\node[above] at (0,4) {$p_k$};
+\node[anchor=west] at (4,3.78) {Source};
+\node[anchor=west] at (6.25,3.78) {Target action on $X\in\LL$};
+\node[anchor=west,font=\footnotesize] at (4,0) {Construction~\ref{con:projection} and Lemma~\ref{lem:jump}};
+\node[anchor=west] at (4,2.8) {$i$};
+\node[anchor=west] at (6.25,2.8) {$V_i U_i=I$};
+\node[anchor=west,text=indigoB] at (4,1.85) {$j=i-1$};
+\node[anchor=west,text=indigoB] at (6.25,1.85) {$V_i U_j=aH(d,\theta)$};
+\node[anchor=west,text=vermB] at (4,.9) {$k\ne i,j$};
+\node[anchor=west,text=vermB] at (6.25,.9) {$m(V_i U_k X)\ge L\,t(X)$};
+\end{tikzpicture}
+\caption{The arrow from destination $p_i$ to source $p_k$ represents
+$p_k-p_i=w_i+4b_i$.}
+\label{fig:polygon}
+\end{figure}
+
+On the forward edge, the two coordinates that record the polygon
+position must also encode a linear function of the spatial variable
+$x$. We use a small displacement in the normal direction.
+
+\begin{construction}\label{con:projection}
+Choose a rational column $h_i$ with $h_i\tr A_j=\gamma d\tr$
+for some $\gamma>0$. Use $h_i=d$ on the axes of
+\eqref{eq:amplify} and on every optional edge, where both operations
+have the same direction. On all other edges take $h_i=s d$ with
+$s$ as in \eqref{eq:boost}, or $h_i=d$ when $d$ is a signed
+coordinate vector. Impose $h_{i+N/2}=h_i$.
+For rational $\varepsilon>0$ let $D_0=0$ and set
+\begin{equation}\label{eq:offset}
+                     D_j-D_i=\varepsilon b_i h_i\tr .
+\end{equation}
+The differences sum to zero since $b_{i+N/2}=-b_i$ and the
+corresponding columns $h_i$ agree.
+For each operation at $i$ define $C_i:\R^2\to\R^3$ on the
+basis $w_i,b_i$ by
+\begin{equation}\label{eq:read}
+     C_i w_i=\binom{ac-1}{as d},\qquad
+     \varepsilon C_i b_i=\frac1\gamma\binom{as}{(ac-\mu)d}.
+\end{equation}
+Use ambient coordinates $(t,p,Y)\in\R\times\R^2\times\R^2$ and put
+\begin{equation}\label{eq:maps}
+ \begin{split}
+      U_i(t,x)&=(t,p_i t+D_i A_i x,A_i x),\\
+      V_i(t,p,Y)&=(t,A_i^{-1}Y)+C_i(p-p_i t-D_iY),\\
+      P_i&=U_i V_i .
+ \end{split}
+\end{equation}
+Let $\PP$ be the list of all $P_i$, one for each available
+operation on each edge. The two operations on an optional edge
+share $U_i$ but have their own $V_i$ and $P_i$.
+\end{construction}
+
+All matrices are rational. In particular, when $h_i=s d$ we have
+$a=\mu=1$ and $\gamma=s$. By \eqref{eq:read},
+$\varepsilon C_i b_i=(1,(s d)/(c+1))$ in block notation.
+For a signed coordinate vector with $h_i=d$, $\gamma$ is the
+corresponding entry of $A_j$. Also $V_iU_i=I$, so
+$P_i$ is a projection of rank three. The inequalities in
+\eqref{eq:frame} mean $as>|ac-\mu|$, which is exactly the condition
+$\varepsilon C_i b_i\in\operatorname{int}\LL$.
+
+\begin{lem}\label{lem:jump}
+On the preceding vertex $j=i-1$ we have $V_i U_j=aH(d,\theta)$.
+For every $L>0$ we can choose $\varepsilon$ so that on every other
+source $k\ne i,j$,
+\begin{equation}\label{eq:jump}
+               m(V_i U_k X)\ge L\, t(X)\qquad(X\in\LL).
+\end{equation}
+The cone $K=\sum_i U_i\LL$ is a proper cone in $\R^5$, and
+$V_iK\subseteq\LL$ for every choice.
+\end{lem}
+
+\begin{proof}
+For the preceding vertex we compute from \eqref{eq:offset}
+\[
+ V_i U_j(t,x)=(t,A_i^{-1}A_jx)
+            +t C_i w_i+\varepsilon C_i b_i\,\gamma d\tr x .
+\]
+Substituting \eqref{eq:frame} and \eqref{eq:read} gives top coordinate
+$a(ct+s d\tr x)$ and spatial part
+$a(x+sdt+(c-1)dd\tr x)$.
+
+For $k\ne i,j$ normalize $t=1$. The base of $\LL$ is compact.
+In $V_iU_k$ the term from \eqref{eq:normal} along the normal is
+$(\beta_{ik}/\varepsilon)(\varepsilon C_i b_i)$. Its least
+eigenvalue tends to positive infinity. The remaining terms are
+bounded, since $C_i w_i$ is fixed, $D_k-D_i=O(\varepsilon)$ and
+$C_i=O(1/\varepsilon)$. Superadditivity of the least eigenvalue
+gives \eqref{eq:jump} simultaneously for finitely many choices.
+For a rational bound $L$ a sufficiently small rational
+$\varepsilon$ can be found, for example, by testing the inequalities
+on the unit disk by real quantifier elimination.
+
+All $V_iU_k$ preserve $\LL$. The section of $K$ at $t=1$ is the
+convex hull of finitely many compact disks. The cone is closed and
+pointed. The vectors $(1,p_i,0)$ span the first three coordinates
+and $U_0$ supplies the other two, so $K$ has interior. We obtain
+$V_iK\subseteq\LL$, hence also $P_i K\subseteq K$.
+\end{proof}
+
+\subsection{Bounds for paths of arbitrary length}
+
+A product of the $P_i$ between $U_0$ and $V_0$ describes a path
+from the root back to the root. We count the final $V_0$ as an
+arrival. A stay acts by $I$ even if the choice at the vertex changes.
+After deleting stays, we call a move to the next vertex a forward
+move and any other move a \emph{jump}. A path from the root back to
+the root without jumps consists of full circuits. For the exponent
+gap we also need a starting point just before the root. We use
+\begin{equation}\label{eq:pre}
+        z=U_0v,\qquad a_*=U_{N-1}(V_0U_{N-1})^{-1}v.
+\end{equation}
+On the last edge Lemma~\ref{lem:jump} gives $V_0U_{N-1}=aH(d,\theta)$.
+Its inverse $a^{-1}H(-d,\theta)$ preserves $\LL$ by \eqref{eq:boost}.
+Thus $P_0a_*=z$ and the stored state at $N-1$ has strictly positive
+$t$, independent of $\varepsilon$.
+
+The next bound is uniform in both the number of jumps and the
+length of the path after the last jump.
+
+\begin{lem}\label{lem:paths}
+The choices in Lemma~\ref{lem:jump} can ensure
+$m(V_0 Z z)\ge4$ and $m(V_0 Z a_*)\ge4$ whenever the respective
+path of the projection product $Z$ contains a jump. With no jump,
+either path gives $G^{4r}\HH(M_w)v$ for some $r\ge0$,
+$|w|\le M_0 r$.
+\end{lem}
+
+\begin{proof}
+On a forward edge let $Y=aH(d,\theta)X$. By \eqref{eq:boost},
+$t(Y)\ge a(c-s)t(X)=ae^{-\theta}t(X)$. Since $X\succeq m(X)I$
+and $H(d,\theta)$ preserves $\LL$, we also have
+$m(Y)\ge a m(X)m(H(d,\theta)I)=ae^{-\theta}m(X)$.
+Each complete circuit at the root at least doubles both quantities
+by the choice of $G$ following \eqref{eq:circuit}. A forward segment
+has at most two incomplete circuits, each using any given edge
+at most once. Since $e^{-\theta}\ge1/(2c)$, a common lower factor
+for both quantities on every forward segment is
+\[
+     \kappa=\left(\prod_{i=0}^{N-1}
+           \min_{\text{choices at }i}\min\{1,a/(2c)\}
+           \right)^2>0 .
+\]
+
+Let $t_0>0$ be the smaller of the two initial values of $t$ in
+\eqref{eq:pre}. Choose $L$ with $L\kappa\ge1$ and
+$L\kappa^2 t_0\ge4$. Before the first jump we have $t\ge\kappa t_0$,
+so after it $m\ge L\kappa t_0$. Each subsequent forward segment
+and jump together give a factor at least $L\kappa$ on $m$, since
+$t\ge m$. Thus the last segment leaves $m\ge L\kappa^2t_0\ge4$.
+With no jump a path starting at $N-1$ first goes to the root
+with stored state $v$, possibly on the final readout. The rest
+follows from \eqref{eq:circuit}.
+\end{proof}
+
+\section{Undecidability for continuous flows}\label{sec:five}
+
+We use linear functionals on the stored symmetric matrix $X$.
+On $X=\zeta\zeta\tr$ the first test gives a scalar square whose zero set
+varies with the input. The second gives a quadratic form in $\zeta$
+that is negative on a small interval of lines. Both tests must
+cover all finite holding times. Since each $P\in\PP$ is idempotent,
+\begin{equation}\label{eq:hold}
+                 e^{t(P-I)}=e^{-t}I+(1-e^{-t})P .
+\end{equation}
+A product of holds with generators $P-I$ is therefore a convex
+combination of words $Z$ in $\PP$, one for each choice of factors
+to omit. Lemma~\ref{lem:paths} applies to $V_0 Z z$ and $V_0 Z a_*$
+for each such $Z$. We treat the return generator separately by
+Lemma~\ref{lem:return}.
+
+We use the first test in dimension five and the second in dimension
+six for Theorem~\ref{th:C}. The second test also underlies the
+separate construction for the exponent gap in Theorem~\ref{th:gap}.
+
+\subsection{Five dimensions with only the return varying}
+
+For the fixed list of Lemma~\ref{lem:planarinput}(1) take the
+projections of Section~\ref{sec:polygon}, with \eqref{eq:G}.
+Put
+\begin{equation}\label{eq:y}
+     l_n X=f_n X f_n\tr,\qquad y_n=l_n V_0,\qquad R_n=z y_n .
+\end{equation}
+Since $l_n v=1$, we have $R_n^2=R_n$. Thus \eqref{eq:hold} also
+applies to this rank-one return projection. Moreover,
+$l_n X\ge m(X)$ on $\LL$ because $\norm{f_n}\ge1$. Hence
+$R_n K\subseteq K$ by Lemma~\ref{lem:jump}. We need bounds both
+for individual words in the polygon projections and for powers of
+a fixed average. The latter bound must hold even when an individual
+word gives zero.
+
+\begin{lem}\label{lem:square}
+For every projection word $Z$ in $\PP$, $y_n Z z$ is zero or at
+least one. A zero exists exactly when $f_nM_wu=0$ for some planar
+word. For every convex combination $\bar P$ of $\PP$ and every
+integer $k\ge0$,
+\begin{equation}\label{eq:reversal}
+                       y_n\bar P^k z\ge1
+\end{equation}
+on every input.
+\end{lem}
+
+\begin{proof}
+A jump gives a value at least four by Lemma~\ref{lem:paths}. In
+the absence of a jump, $r$ complete circuits give the value
+\[
+                    G^{4r}\frac{(f_n M_w u)^2}{\det M_w}.
+\]
+For $r=0$ this equals one. If $r\ge1$ and $w$ is empty, then
+$M_w=I$ and $f_nu=1$, so the value is $G^{4r}\ge4^r$.
+For a nonempty $w$ with $f_n M_wu\ne0$, the value is at least
+$G^{4r}B^{-2|w|}\ge4^r$ by \eqref{eq:height}, $|w|\le M_0r$,
+$\det M_w=D^{|w|}$ and \eqref{eq:G}.
+Taking one planar letter on each circuit realizes every desired
+word. This proves the equivalence.
+
+In the expansion of $\bar P^k$, a word and its reversal have the
+same weight. The path of the reversed word between $U_0$ and $V_0$
+has the opposite sequence of vertices, with the same two endpoints.
+Any zero requires at least one entire forward circuit with no jumps.
+Its reversal contains a jump since $N>2$, so the two evaluations
+sum to at least four. If neither is zero, each is at least one.
+Averaging proves \eqref{eq:reversal}.
+\end{proof}
+
+The exponential series now explains why a constant mixture can
+fail even when an ordered product succeeds.
+
+\begin{proof}[Proof of the five-dimensional reduction in Theorem~\ref{th:C}]
+Take generators $P-I$, $P\in\PP$, and $R_n-I$. If $y_n Z z=0$,
+then $\rho(R_n Z)=0$. Replace all projections in this product by
+sufficiently long finite holds as in \eqref{eq:hold}. The resulting
+spectral radius is strictly below one by continuity. All durations
+can be arbitrarily large multiples of any specified sampling step.
+
+In the absence of a zero, \eqref{eq:hold} and Lemma~\ref{lem:square}
+give $y_n X z\ge1$ for every finite word before adding the return.
+Lemma~\ref{lem:return} gives the bound for all endpoints in the hull.
+In particular the state $z$ cannot decay. Since a single projection
+generator has exponent zero, $\lambda=0$ in each of the timing
+classes on these inputs.
+
+Every constant mixture is $(1-p)(\bar P-I)+p(R_n-I)$ with
+$0\le p\le1$ and $\bar P=\sum_{P\in\PP} q_P P$ a convex combination
+of the polygon projections. By \eqref{eq:reversal},
+\[
+   y_n e^{t(\bar P-I)} z
+      = e^{-t}\sum_{k\ge0}\frac{t^k}{k!}\,y_n\bar P^k z\ge1 .
+\]
+The average $\sum_{P\in\PP}q_P y_n e^{t(P-I)}z$ would involve only
+powers of individual projections. For the flow of $\bar P-I$ we
+need the mixed products in $\bar P^k$. Applying Lemma~\ref{lem:return}
+to this single generator $\bar P-I$ and the return excludes a
+Hurwitz mixture even if a zero exists.
+
+The cone $K$ is invariant by \eqref{eq:hold} and \eqref{eq:y}.
+Only $R_n$ varies. Its image is the fixed line of $z$, and its
+entries have degree at most two in the bounded rational $\xi_n$.
+All constants and the number of modes are independent of $n$.
+This gives the five-dimensional hardness result by
+Lemma~\ref{lem:planarinput}(1), with membership by
+Corollary~\ref{cor:search}.
+\end{proof}
+
+\subsection{A strict sign and the effect of a jump}
+
+To obtain strictly Metzler generators by Construction~\ref{con:lift},
+we need a functional that vanishes at $v$ and takes a negative value
+on a successful word. For the exponent gap we need a functional
+with initial value one. We use Lemma~\ref{lem:planarinput}(2) and
+define two functionals on symmetric matrices by
+\begin{equation}\label{eq:sign}
+       p_\delta^j X=X_{11}-2\delta X_{12}
+                         +j\,\tfrac34\delta^2 X_{22},
+              \qquad j=0,1 .
+\end{equation}
+Both quadratic forms $\zeta\mapsto p_\delta^j(\zeta\zeta\tr)$
+are negative at $\zeta=(\delta,1)\tr$ and positive at $e_1$.
+After a jump, even a large least eigenvalue of $X$ does not
+determine the signs of $p_\delta^j X$. The mixed entry $X_{12}$
+could grow faster still. We therefore bound $|X_{12}|/X_{11}$
+through all subsequent circuits.
+
+\begin{lem}\label{lem:sign}
+For each input one can effectively choose the polygon parameters
+and a rational $0<\delta\le1/2$ such that the rows
+\[
+            g_0=p_\delta^0 V_0,\qquad
+            g_1=\frac{4}{3\delta^2}p_\delta^1 V_0
+\]
+satisfy $g_0z=0$ and $g_1a_*=g_1z=1$. If the machine never accepts
+the input, every projection word $Z$ in $\PP$ satisfies
+\begin{equation}\label{eq:reject}
+                  g_0 Z z\ge0,\qquad g_1 Z a_*\ge1 .
+\end{equation}
+If the machine accepts, some word $Z$ gives both negative
+evaluations from $z$, namely $g_0Zz<0$ and $g_1Zz<0$.
+For every input and every convex average $\bar P$ of $\PP$ we have
+\begin{equation}\label{eq:mean}
+                            g_0\bar P^k z\ge0\qquad(k\ge0).
+\end{equation}
+The number of projections is bounded independently of the input.
+\end{lem}
+
+\begin{proof}
+We first arrange uniform bounds near $\delta=0$. We then control
+the ratio of entries after the last jump, independently of the
+number of subsequent circuits. Finally we examine paths without
+jumps and powers of averages.
+
+\textbf{Step 1. Choices before fixing $\delta$.}
+For fixed machine input the only varying matrix is that of
+\eqref{eq:release}. It is upper triangular with diagonal $1,D$,
+and its upper entry is nonzero at $\delta=0$. An eigenbasis of
+determinant one is an upper unit shear with off-diagonal entry
+given by the upper entry divided by $D-1$. Thus it and its inverse
+vary continuously near zero. In the factorization in
+Lemma~\ref{lem:optional}, the eigenbasis of
+$\diag(1,2)^{-1}T$ for either shear may itself be taken upper
+unit triangular with nonzero off-diagonal entry. Both symmetric
+factors then have nonzero off-diagonal entries. In particular
+neither becomes scalar. On these edges $h_i=s d$ and the formulas
+in \eqref{eq:read} use $c,s d$ continuously. Consequently we
+may fix the number of edges and use continuous data near zero,
+rational for rational $\delta$. The number of edges is uniformly
+bounded by the fixed list size and the bounded factorizations in
+Lemma~\ref{lem:optional}.
+
+At $\delta=0$ choose $G$ so that the lower factors for $t$ and
+$m$ following \eqref{eq:circuit} are both strictly greater than
+two. Take a slightly smaller $\kappa$ than in the proof of
+Lemma~\ref{lem:paths} and a common strict upper bound $\Lambda>1$
+for the increase factor of $t$ on a forward edge, using $ae^\theta$.
+Choose $L>16\Lambda$, large enough for the bounds of
+Lemma~\ref{lem:paths} with slack. Then choose $\varepsilon$ small
+enough for \eqref{eq:jump} with slack on $t=1$.
+These choices hold throughout a neighborhood of zero by continuity.
+
+After the last jump, let $Y$ denote the stored matrix at the first
+subsequent arrival at the root, including arrival by the jump itself.
+There is a uniform $K_0\ge1$ such that
+\begin{equation}\label{eq:cond}
+                       \norm Y\le K_0 m(Y).
+\end{equation}
+Indeed, normalize the input to the jump by $t=1$. It lies on
+a compact base, the jump has a strict lower bound on $m$, and
+the remaining forward segment has length less than $N$ after
+stays are removed. Thus the least eigenvalue is bounded below and
+the norm above, uniformly over the finite choices and a sufficiently
+small closed interval of $\delta$.
+
+\textbf{Step 2. All later circuits.}
+The final matrix is $X=c' B Y B\tr$ for $c'>0$, with $B$ a
+product of planar letters or the identity. Since $B$ preserves
+$E_R$, testing $(1,0)\tr$ and $(1,\pm1/R)\tr$ gives
+\[
+        |B_{21}|\le B_{11}/R,\qquad
+        R|B_{21}\pm B_{22}/R|\le B_{11}\pm B_{12}/R .
+\]
+Adding the last two inequalities gives $|B_{22}|\le B_{11}$,
+so the rows satisfy $\norm{r_2}\le2\norm{r_1}$. We deduce from
+\eqref{eq:cond} that
+\[
+  |X_{12}|\le c'\norm Y\norm{r_1}\norm{r_2}
+                   \le2K_0 X_{11}.
+\]
+Choose $8\delta K_0\le1$. Then $p_\delta^j X\ge X_{11}/2\ge
+m(X)/2$ for both rows. Lemma~\ref{lem:paths} now gives the
+required bounds for paths with jumps. The choices are effective.
+One may search over rational bounds, a rational neighborhood and
+rational $\delta$, checking the finitely many edge and circuit
+bounds and \eqref{eq:cond} on the normalized base by real algebraic
+decision. The continuity argument ensures termination.
+
+\textbf{Step 3. The paths without jumps.}
+Starting with $z$ at the root or arriving there from $a_*$, we
+have stored state $v$ before the first circuit. By
+Lemma~\ref{lem:paths} the final matrix is $X=\zeta\zeta\tr$ for a column
+$\zeta=(x,y)\tr$. By the choice of $G$ in Step~1, after $r$ complete
+circuits we have $x^2+y^2=2t(X)\ge 2^{r+1}t(v)=2^r\ge1$.
+
+If the machine never accepts, Lemma~\ref{lem:planarinput}(2)
+gives either $x=0$ or $|x|\ge2|y|$. In the first case
+$p_\delta^0 X=0$ and $4p_\delta^1 X/(3\delta^2)=y^2\ge1$.
+In the second, $x^2\ge4/5$ and $x^2-2\delta xy\ge x^2/2$.
+Thus $p_\delta^0 X\ge0$ and $4p_\delta^1 X/(3\delta^2)\ge1$
+since $\delta\le1/2$. Applied to $V_0Zz$ and $V_0Za_*$
+respectively these bounds give \eqref{eq:reject}.
+
+If the machine accepts, we realize a successful word by complete
+circuits starting from $z$. Then $x=\delta y\ne0$ and both
+functionals in \eqref{eq:sign} are negative on $X=V_0Zz$.
+
+\textbf{Step 4. Reversal.}
+A negative $g_0 Z z$ can occur only on a path without jumps, with
+$d\ge N$ nonstationary edges including the final readout if it
+changes vertex. Its absolute value is bounded by
+$4t(X)\le2\Lambda^d$. In the reverse path all $d$ moves are jumps,
+including the connections to the root. Starting with $t(v)=1/2$
+gives $m\ge L^d/2$ at the end, so by Step~2 the reversed evaluation
+is at least $L^d/4$. It dominates the absolute value of the
+negative evaluation. Equal weights for reversed words prove
+\eqref{eq:mean}.
+\end{proof}
+
+\subsection{Strictly Metzler generators in dimension six}
+
+Since $g_0z=0$ in Lemma~\ref{lem:sign}, we can apply
+Construction~\ref{con:lift} to the polygon projections.
+The resulting six-dimensional generators are strictly Metzler
+in physical coordinates. Here all eigenvalues are integers,
+whereas the commuting construction in Theorem~\ref{th:B}
+used rotations.
+
+\begin{proof}[Proof of the six-dimensional reduction in Theorem~\ref{th:C}]
+Index the entries $P_i$ of $\PP$ separately, including both
+choices at each optional edge. In \eqref{eq:lift} take $L_i=P_i$,
+$v=z$ and $\ell=g_0$. Choose a sufficiently large integer $a>1$
+and then a sufficiently small rational $\eta>0$. In auxiliary coordinates we have
+$D_i=0\oplus(P_i-aI)$ and $C=uf-I$. Both are diagonalizable,
+with spectra $\{0,1-a,-a\}$ and $\{0,-1\}$, respectively.
+We compute gains in these coordinates for the physical list
+$SD_iS^{-1},SCS^{-1}$. For each projection,
+\begin{equation}\label{eq:expP}
+                    e^{tP_i}=I+(e^t-1)P_i .
+\end{equation}
+For a word $X$ in the $D_i$ let $\widetilde Z$ be the product of
+the corresponding $e^{tP_i}$ with the same times in the same order.
+Expanding by \eqref{eq:expP}, we obtain a nonnegative linear
+combination of projection words $Z$. If the machine never accepts,
+each such word satisfies $g_0Zz\ge0$ by \eqref{eq:reject}.
+Thus $fXu\ge1$ by \eqref{eq:gain}, excluding stabilization by
+Lemma~\ref{lem:return}. The return alone gives $\lambda=0$.
+
+If the machine accepts, choose a word $Z$ with $g_0 Z z<0$.
+For this sequence of projections, $e^{-T}\widetilde Z\to Z$
+as all the hold times tend to infinity, where $T$ is their sum.
+Thus $g_0\widetilde Z z<0$ for all sufficiently long holds.
+By \eqref{eq:gain} and positivity in physical coordinates,
+$0<fXu<1$. We can append a long return directly to $X$.
+The holds of the $D_i$ and the return can all have durations
+that are large multiples of any given grid step.
+
+Finally, for $\bar P=\sum_i q_i P_i$ a convex combination,
+\eqref{eq:mean} gives $g_0 e^{t\bar P}z\ge0$ by the exponential
+series. Thus the single generator
+$\bar D=\sum_i q_iD_i=0\oplus(\bar P-aI)$ satisfies
+$fe^{t\bar D}u\ge1$ by \eqref{eq:gain}. Applying
+Lemma~\ref{lem:return} to $\bar D$ and $C$ excludes every
+Hurwitz mixture of the physical generators. Repetitions give a common list
+length from the fixed bound on the number of modes. This proves
+hardness in dimension six. Corollary~\ref{cor:search} gives
+membership in $\ce$. The Lie algebra assertion in both dimensions
+remains for Proposition~\ref{prop:lie}.
+\end{proof}
+
+\subsection{A fixed exponent gap in dimension five}
+
+In the preceding reductions the contraction per unit time can be
+very small. To obtain a fixed gap we use $g_1$ from
+Lemma~\ref{lem:sign} and seek a matrix coefficient that vanishes at
+an actual finite endpoint. A successful word gives a negative value
+from $z$. We start at $a_*$, just before the root. By varying the
+duration of the first hold at the root, we can then interpolate
+between two signs of the final evaluation.
+
+\begin{thm}\label{th:gap}
+For a fixed number of rational generators of order five it is
+undecidable under the promise whether $\lambda\le-1$ or
+$\lambda=1$. The same reduction applies to listed and convexified
+controls in free time and with any fixed positive minimum dwell.
+It also applies to convexified holds on any fixed grid with any
+fixed minimum number of steps. The generators are diagonalizable
+with integral spectra.
+\end{thm}
+
+\begin{proof}
+Before a scalar shift take $P-I$ for $P\in\PP$ of
+Lemma~\ref{lem:sign} and $4(R-I)$ for $R=a_* g_1$.
+If the machine never accepts, \eqref{eq:reject}, \eqref{eq:hold}
+and Lemma~\ref{lem:return} exclude stabilization. The return alone
+gives exponent zero. If the machine accepts, fix circuits realizing
+a successful planar product $B$. We will obtain a finite endpoint
+$X$ with $g_1Xa_*=0$.
+
+\textbf{Step 1. Two evaluations of different magnitudes.}
+Form a projection product $Z_k$ by one full circuit selecting no
+letters, then $k$ circuits selecting only $\diag(1,D)$ once
+each, then the fixed successful circuits. Start with the projection
+at vertex $1$ and include the root projection at each circuit end.
+We claim
+\begin{equation}\label{eq:ratio}
+              g_1 Z_k z<0,\qquad
+              \frac{g_1 Z_k a_*}{|g_1 Z_k z|}\longrightarrow+\infty .
+\end{equation}
+The first circuit gives $G^4v$ from $z$ and a positive definite
+matrix $Y$ from $a_*$ since the first move from $N-1$ to $1$
+is a jump. After removing the common gains of the next $k$ circuits,
+the diagonal actions multiply $v$ by $D^k$ and send $Y$ to
+\[
+             \begin{pmatrix}D^{-k}Y_{11}&Y_{12}\\
+                              Y_{12}&D^kY_{22}\end{pmatrix}.
+\]
+We can also omit the common scalar gain of the fixed successful
+circuits. After $\HH(B)$ the coefficient of $D^{-k}$ under $p_\delta^1$ is
+\[
+       \frac{Y_{11}}{\det B}\,
+       p_\delta^1\big((Be_1)(Be_1)\tr\big)>0 .
+\]
+Indeed $Y_{11}>0$, $\det B>0$ and $Be_1=(x,y)\tr$ lies in
+$E_R\setminus\{0\}$. Thus $x\ge R|y|$ and
+$x^2-2\delta xy\ge x^2/2>0$. The evaluation from $z$ is a negative
+constant times $D^k$ by the success of $B$. This proves
+\eqref{eq:ratio}.
+
+\textbf{Step 2. A zero with finite holds.}
+Place a root hold of length $t$ first. Since $P_0a_*=z$, the
+evaluation with the subsequent projections is
+\[
+           e^{-t}g_1 Z_k a_*+(1-e^{-t})g_1 Z_k z .
+\]
+At any prescribed admissible $t_0>0$ it is positive for large $k$,
+and for that $k$ it is negative at some $t_1>t_0$.
+Replacing the subsequent projections by sufficiently long finite
+holds preserves both strict signs. Continuity in $t$ gives a zero
+in $[t_0,t_1]$ for free time or minimum dwell.
+
+On a convexified grid, sufficiently long admissible holds for the
+root and the successful circuits give a negative evaluation since
+$P_0a_*=z$. Keeping the durations fixed, interpolate each generator
+linearly to $4(R-I)$ using the same parameter. At the other end
+every hold fixes $a_*$, so the evaluation is $g_1a_*=1$.
+The intermediate zero therefore occurs at an admissible grid
+endpoint $X$ whose holds include a return component.
+
+\textbf{Step 3. The shift.}
+In each of these timing classes we may append arbitrarily long
+admissible returns to $X$ and repeat the resulting period. Thus
+for an accepted input the last assertion of Lemma~\ref{lem:return}
+with $b=4$ gives $\lambda\le-2$. Adding $I$ to all generators
+raises both exponents by one. The spectral assertion follows from
+idempotence.
+\end{proof}
+
+On a grid we interpolate continuously within the convex hull.
+The argument gives no fixed-gap conclusion for an arbitrary grid
+when only listed modes are allowed. Theorem~\ref{th:gap} imposes
+no requirement that only one mode vary or that the flows preserve
+a prescribed cone.
+
+\subsection{Irreducibility of the constructions}
+
+Although the computation takes place in three-dimensional
+subspaces, the generators have no common nonzero proper invariant
+subspace. We prove the remaining assertion of Theorem~\ref{th:C}
+and the same assertion for Theorem~\ref{th:gap}. The real Lie
+algebra generated by a list is the linear span of its elements and
+their iterated commutators. For matrices of order $d$ write
+$A^0=A-(\trace A)I/d$.
+
+\begin{prop}\label{prop:lie}
+In both constructions of Theorem~\ref{th:C} and in
+Theorem~\ref{th:gap}, the matrices $A^0$ generate
+$\mathfrak{sl}_d(\R)$ as a Lie algebra.
+\end{prop}
+
+\begin{proof}
+We first prove two spanning statements for the projections, then
+use the rank-one return to analyze the Lie algebra.
+
+\textbf{Step 1. Spanning at the root.}
+Use the planar letter $M_-$ in Lemma~\ref{lem:planarinput}.
+In its eigenbasis $(1,0)\tr,(-2,1)\tr$ the planar column
+$u=(0,1)\tr$ has coordinates $(2,1)\tr$. Thus $v=uu\tr$ has
+three nonzero coordinates in the induced basis of symmetric matrices.
+The same holds for the coefficients of the quadratic forms
+defining the rows $l_n$ and $p_\delta^j$. Indeed,
+under $x=X-2Y,\ y=Y$ these forms become
+\[
+    (-\xi_n X+(1+2\xi_n)Y)^2,\qquad
+    (X-2Y)^2-2\delta(X-2Y)Y+j(3\delta^2/4)Y^2 .
+\]
+Here $\xi_n>0$ and $\delta>0$. The three eigenvalues of
+$\HH(M_-)$ are $D^{-1},1,D$. By the Vandermonde determinant,
+the three columns $\HH(M_-)^k v$, $k=0,1,2$, span the symmetric
+matrices. For each $h\in\{l_n,p_\delta^0,p_\delta^1\}$ the three
+rows $h\HH(M_-)^k$ span the dual. Each power is available up to
+a nonzero factor on full circuits.
+
+\textbf{Step 2. Spanning in the ambient space.}
+In each construction let $Z$ range over products in its own list
+$\PP$. From $z=U_0v$ in
+\eqref{eq:pre} we can follow the root circuits by forward edges
+to $i$. Their action in the stored coordinates is invertible.
+Hence the span of the columns $Zz$ contains every $\im U_i$,
+so it is $\R^5$ by Lemma~\ref{lem:jump}. The columns $Za_*$
+also span $\R^5$ since $P_0a_*=z$.
+
+For the row products $fZ$, take $f=y_n=l_nV_0$ in
+\eqref{eq:y} or $f=g_j$ in Lemma~\ref{lem:sign}. In the latter
+case $f$ is a nonzero multiple of $p_\delta^j V_0$.
+We start with $P_i=U_iV_i$, follow forward edges to the root and
+then perform root circuits. By Step~1 and invertibility along the
+forward edges, the span of $fZ$ contains all rows of each $V_i$.
+
+To check that their common kernel is zero, take $(t,p,Y)$
+annihilated by every $V_i$. The spatial component of $C_i$ has
+image in the line of $d$. On the last two edges of
+\eqref{eq:amplify} the target frames are $I$ and the two directions
+independent, so $Y=0$. At an optional edge write
+$p-p_i t=\alpha w_i+\varepsilon\beta b_i$. For both choices
+\eqref{eq:read} gives
+\[
+          (c-1)\alpha+s\beta=-t,\qquad
+          s\alpha+(c-1)\beta=0.
+\]
+Hence $\alpha=t/2$ and $\beta=-ts/(2(c-1))$. The ratios
+$s/(c-1)$ differ, so $t=0$ and $p=0$. This proves the row
+spanning assertion.
+
+\textbf{Step 3. The return and the Lie algebra.}
+Write $W$ for a product of flows of the generators other than the
+return, before any scalar shift. In dimension five the return
+column and row are $(u,f)=(z,y_n)$ or $(a_*,g_1)$. Each polygon
+projection is a limit of holds by \eqref{eq:hold}. Since the spans
+of $Wu$ and $fW$ are closed, Step~2 gives the full space and its
+dual, respectively.
+
+In dimension six, \eqref{eq:lift} gives
+$u=\binom{1}{\eta z}$ and $f=(1,\eta g_0)$ in auxiliary coordinates.
+Here $W$ is a product of holds of $D_i=0\oplus(P_i-aI)$.
+Since $a>1$, each such hold tends to $1\oplus0$ as its duration
+tends to infinity. Thus the spans of $Wu$ and $fW$ contain $e_1$
+and $e_1\tr$, respectively. For total duration $T=\sum_{j=1}^r t_j$, put
+$\mathbf t=(t_1,\ldots,t_r)$ and $Z(\mathbf t)=e^{t_rP_{i_r}}\cdots e^{t_1P_{i_1}}$. Then
+\[
+    Wu-e_1=0\oplus\eta e^{-aT}Z(\mathbf t)z,\qquad
+    fW-e_1\tr=0\oplus\eta e^{-aT}g_0Z(\mathbf t) .
+\]
+Dividing by $\eta e^{-aT}$ and multiplying by $e^{-T}$ leaves
+the product $e^{-T}Z(\mathbf t)$ acting on $z$ and $g_0$. By
+\eqref{eq:expP} this product tends to $P_{i_r}\cdots P_{i_1}$
+as all durations tend to infinity. Thus the two spans contain
+the five-dimensional spaces of Step~2 in the last five coordinates.
+Similarity preserves these conclusions.
+
+In either dimension write the return projection as $R=uf$.
+If $x\ne0$ belongs to a common invariant subspace, some $W$
+satisfies $fWx\ne0$ by the row span. The subspace contains
+$RWx=(fWx)u$, hence $u$ and its entire orbit.
+By the column span the subspace is the whole space.
+Scalar shifts do not change invariant subspaces. The Lie algebra
+of the traceless parts is thus irreducible and contains $R^0$.
+
+In a basis with $R=e_1e_1\tr$, taking one and two commutators
+with $R^0$ isolates, by linear combinations, the upper right and
+lower left blocks of any element separately. Its block diagonal
+part is also in the algebra. Let $V$ be the span of the lower left
+columns. For each block diagonal $\diag(a,B)$ in the algebra
+we get $(B-aI)V\subseteq V$ by taking commutators. Thus
+$\R e_1\oplus V$ is invariant and $V=\R^{d-1}$. The transpose
+argument gives all upper right rows, since a proper nonzero dual
+invariant subspace would have a proper nonzero invariant annihilator.
+Brackets of the two spaces of off-diagonal blocks span the
+traceless block diagonals. This proves the proposition and
+completes the proof of Theorem~\ref{th:C}.
+\end{proof}
+
+\subsection{What an invariant cone can certify}
+
+The common proper cone in Theorem~\ref{th:C} suggests a converse
+question. When is the scalar obstruction in Lemma~\ref{lem:return}
+necessary? For flows preserving a proper cone, we can characterize
+$\lambda\ge0$ by testing a single unit vector against every finite
+listed word. The lengths of these words are unbounded.
+
+\begin{prop}\label{prop:near}
+Suppose the listed flows preserve a proper cone $K$. In free time,
+$\lambda\ge0$ if and only if some real unit vector $p$ satisfies
+\begin{equation}\label{eq:threshold}
+                      p\tr Wp\ge1
+          \qquad\text{for every finite listed word }W .
+\end{equation}
+Equivalently there is a unit vector $p$ for which adjoining the
+single symmetric generator $pp\tr-I$ gives exponent zero.
+\end{prop}
+
+\begin{proof}
+Choose $u$ interior to $K$ and a row $f$ interior to its dual.
+There is $c>0$ with $f y\ge c\norm y$ for $y\in K$ by compactness
+on the unit sphere. There is also $\epsilon>0$ with
+$u\pm\epsilon x\in K$ for every unit $x$. Applying the first
+inequality to $W(u\pm\epsilon x)$ and adding gives
+$fWu\ge c\epsilon\norm W$. If $\lambda\ge0$, then $\norm W\ge1$
+by \eqref{eq:rate}. Hence the closed convex hull of the orbit of
+$u$ stays a positive distance from zero. It is invariant under
+every $W$. At a nearest point $x$ to zero, the derivative of
+the squared norm along the segment to $Wx$ gives
+$x\tr Wx\ge x\tr x$. Thus $p=x/\norm x$ satisfies
+\eqref{eq:threshold}.
+
+Given \eqref{eq:threshold}, Lemma~\ref{lem:return} excludes
+stabilization after adjoining $pp\tr-I$. This generator alone
+has exponent zero. Conversely the enlarged infimum cannot exceed
+the original one, proving the equivalences.
+\end{proof}
+
+Given a rational list of order five whose flows preserve a common
+proper cone, it is undecidable whether there exists a single
+real unit vector $p\in\R^5$ such that $p\tr Wp\ge1$ for every
+finite listed word $W$ with arbitrary positive real durations.
+Indeed, by Proposition~\ref{prop:near} this is the complement of
+free stabilization. Theorem~\ref{th:C} gives undecidability even
+when the cone is supplied, since the reduction provides
+$K=\sum_i U_i\LL$ explicitly.
+
+For general rational lists we leave the free switching problem
+open in dimensions three and four. Our construction uses three
+coordinates for the symmetric matrix and two for the normal
+displacement in \eqref{eq:offset}. This count gives no lower
+bound on the dimension required by other simulations.
+
+\appendix
+\section{A finite graph acting on periodic digits}\label{sec:program}
+
+This appendix proves Lemma~\ref{lem:program}. We first obtain a
+fixed program on one positive integer using modular tests, increment
+and two exact divisions followed by multiplication. We then implement
+it by \eqref{eq:edge}. The main issue is how to check the proposed
+division by three or four while scanning a string whose length
+cannot be stored in the finite control.
+
+\subsection{Two transfers and a fixed machine}
+
+We use a fixed two-counter machine with unit increments, conditional
+decrements and separate zero branches. Its initial counters are
+$(\rho,0)$, with $\rho$ a computable encoding of the input to a
+universal computation. To recall why this model suffices, a tape
+can be represented by two stacks of digits in a fixed base, using
+nonzero symbols and zero for the empty stack. With a scratch register,
+unit operations implement multiplication by the base and division
+with remainder, keeping the bounded remainder in the control. These
+give stack push and pop. A fixed number of registers can in turn be
+stored as exponents of distinct fixed primes in one counter. Using
+the other counter for scratch, an increment multiplies by the
+corresponding prime. A conditional decrement divides in batches
+and restores the original value if the remainder is nonzero.
+The initial register encoding is computable. We take a fixed
+program with a designated accepting halt and a computably
+enumerable complete acceptance set. An input is accepted exactly
+when its run reaches that label.
+
+The following transfers implement such a machine in a form that
+will allow division of a period length. The arithmetic is adapted
+from the two-transfer construction in \cite[Two transfers, one load]{Four}.
+In forward order write $n=2^x3^w$ and use moves
+\[
+      U:(x,w)\mapsto(x-1,w+1),\qquad
+      V:(x,w)\mapsto(x+2,w-1).
+\]
+They multiply $n$ by $3/2$ and $4/3$ respectively, subject to
+exact division. The chronological words
+\[
+                    L=UVUVUUU,\qquad R=VUVUVUV
+\]
+change $(x,w)$ by $(-1,3)$ and $(5,-1)$. Their componentwise
+minimum prefix sums, including the empty prefix, are $(-1,0)$
+and $(0,-1)$. Thus $L$ requires just $x\ge1$ and $R$ just
+$w\ge1$.
+
+At the boundary after $j$ machine instructions encode the two
+counters $c_0,c_1$ by
+\begin{equation}\label{eq:boundary}
+             x=14\cdot 2^{c_0}3^{c_1}55^j,\qquad w=0 .
+\end{equation}
+For positive integers $d,r$ consider the group
+\begin{equation}\label{eq:group}
+                        L(RL^5)^r L^{14d-1}.
+\end{equation}
+The first $L$ supplies enough $w$ for $R$, and $RL^5$ restores
+$x$ while increasing $w$ by $14$. Thus \eqref{eq:group} is
+executable precisely for $x\ge14d$, consumes $14d$ units of $x$
+and adds $14(3d+r)$ to $w$. Repeat whole groups until $x=0$,
+then use $R$ until $w=0$. The two turns require nondivisibility
+of $n$ by two and three respectively. The finite control permits
+the first turn only between complete groups. Completion therefore
+requires $14d\mid x_{\rm old}$ and gives
+$x_{\rm new}=5(3d+r)x_{\rm old}/d$.
+
+Since $55$ in \eqref{eq:boundary} is coprime to both counter
+primes, the five choices below give the indicated changes of
+$(c_0,c_1)$.
+\[
+\begin{array}{c|ccccc}
+ (d,r)&(1,19)&(1,30)&(2,5)&(3,2)&(1,8)\\ \hline
+ 5(3d+r)/d&110&165&55/2&55/3&55\\
+ \text{change}&(1,0)&(0,1)&(-1,0)&(0,-1)&\text{zero test}
+\end{array}
+\]
+For $d=2$ or $3$, the condition $14d\mid x_{\rm old}$ allows the
+decrement exactly when the corresponding counter is positive.
+The last column leaves both counters unchanged. For its zero
+test we count the $x_{\rm old}/14$ groups modulo two for $c_0$
+or modulo three for $c_1$ and require a nonzero residue. Thus
+the alternatives at a conditional instruction reproduce exactly
+the machine branches.
+
+We now reverse the finite graph. In this direction the only
+multiplicative moves needed are
+\begin{equation}\label{eq:ratiointeger}
+      n\mapsto (k-1)n/k,\qquad k=3,4,\qquad k\mid n,\quad n>12 .
+\end{equation}
+Indeed a multiplication by $s/r$ in lowest terms is undone by
+$r/s$ with $s\mid n$. A test on the former value $rn/s$ modulo
+$d$ can be made on $n$ modulo $sd$, or retained as a separate
+test. Start at $1$ and use increments to guess any integer greater
+than $12$ at the accepting label. Run the reversed graph from
+that label to the original initial label. The desired terminal
+integer for input code $\rho$ is
+\begin{equation}\label{eq:target}
+                           n_*=2^{14\cdot 2^\rho}.
+\end{equation}
+Every accepting computation from this integer gives a reversed
+path to $n_*$. The restriction in \eqref{eq:ratiointeger} loses
+no such path since the forward moves only increase $n$.
+Conversely, reversing a successful path to \eqref{eq:target}
+gives a valid forward computation to the accepting label, without
+any assumption on the guessed integer. Hence the reversed graph
+can reach this target exactly for the accepted inputs. Since $w$
+starts and ends at zero on an accepting computation, the counts
+of $U$ and $V$ agree. In particular every such successful reversed
+path has an even number of moves \eqref{eq:ratiointeger}.
+
+\subsection{Full scans and a guessed split}
+
+We next realize every operation of this fixed reversed graph on
+$z(n)$ from \eqref{eq:code}. Work formally with $\tau=Pz$.
+Deleting digit $e$ sends $\tau$ to $\tau/P-e$.
+A \emph{scan to $e$}, for $e\ne0$, reads a string of zeros and
+then $e$. If the total length is $s$, it sends
+\begin{equation}\label{eq:scan}
+                        \tau\longmapsto \tau/P^s-e .
+\end{equation}
+Thus $\tau=P^n/(1-P^n)$ is restored by a scan to one of length
+$n$. Counting the length modulo a fixed integer, or up to a fixed
+cutoff, performs every required test. Before a scan to one, the
+change $\tau\mapsto\tau/(1+(1-P)\tau)$ gives
+$P^n/(1-P^{n+1})$. The scan now has length $n$ and outputs
+$P^{n+1}/(1-P^{n+1})$, so it increments $n$.
+
+Every change $\tau\mapsto\tau/(1+j\tau)$ used below, with
+$j\in\mathbb Z[P]$, acts on $z$ by $T_{jP}$. We attach it to
+the start or end of an adjacent deletion, as in \eqref{eq:edge}.
+Write $T$ in this appendix for $\tau\mapsto\tau/(1-\tau)$.
+All arithmetic below is in formal series with $\tau$ divisible by $P$, so these changes are defined and preserve the first
+nonzero coefficient and its position.
+
+To execute \eqref{eq:ratiointeger}, guess a positive string of $b$
+zero deletions and apply $T$ at the end. A legal guess has $b<n$.
+With $l=n-b$ the result is
+\begin{equation}\label{eq:split}
+ \tau_0=\frac{P^l}{1-P^l-P^{l+b}}
+       =P^l\sum_{i\ge0}(P^l+P^{l+b})^i .
+\end{equation}
+We want $l=n/k$, or $b=(k-1)l$. We require $k$ scans to one,
+applying $T^{-1}$ at the end of the last scan, then a scan to
+two with negation of its output. The next scan must be to one.
+
+\textbf{Location of the first coefficient two.}
+In \eqref{eq:split} the pure powers occur at $jl$, $j\ge1$.
+The first contributions involving $P^{l+b}$ are one at $2l+b$
+and two at $3l+b$ before combining equal exponents. If $b=al$
+with integer $a\ge1$, the first coefficient two occurs at
+$(a+2)l$, after $a+1$ ones. If $al<b<(a+1)l$ with $a\ge0$, the
+first two occurs at $3l+b$, after $a+3$ pure powers and the one
+at $2l+b$. The application of $T^{-1}$ after $k$ ones does not
+change the next leading coefficient. The only alternative to the
+intended split that can pass this test is therefore
+$k=4$, $0<b<l$.
+
+\textbf{The exceptional split.}
+The first four ones in this case occur at $l,2l,2l+b,3l$.
+Write $J$ for the remainder after the four scans, before $T^{-1}$.
+It begins with $2P^b$. The next contribution is at $\min(2b,l)$,
+from the exponents $3l+2b$ and $4l$ of \eqref{eq:split}. Its
+coefficient is one unless $2b=l$, when it is two. The negated
+output of the scan to two is
+\[
+                       2-P^{-b}J/(1+J).
+\]
+In $J/(1+J)=J-J^2+\cdots$, the square contributes $-4$ at $2b$.
+Consequently the next leading coefficient is respectively
+$3,2,-1$ according as $2b<l$, $2b=l$, or $2b>l$. Each fails the
+required scan to one. For example $l=12$ and $b=4$ give $n=16$, with ones
+at $12,24,28,36$ and a two at $40$, just as the first test
+requires. The next coefficient after the prescribed changes is
+three.
+
+\textbf{The intended split.}
+Put $t=P^l$, $m=k-1$ and $S=1+t+\cdots+t^m$. The $k$ scans to
+one give
+\[
+       t^{-k}\left(\frac{t}{1-t-t^k}-\sum_{j=1}^k t^j\right)
+                       =\frac{t(S+1)}{1-t-t^k}.
+\]
+Applying $T^{-1}$ gives $t(S+1)/S$. The negated scan to two
+then gives $(S-1)/S$, and the next scan to one gives $-t^m/S$.
+Its numerator now has precisely the desired exponent $ml$.
+
+\subsection{Recovery of the periodic denominator}
+
+The extra terms in $S$ must be removed without storing $l$.
+We allow $m-1$ successive nonempty strings of zero deletions,
+applying $T^{-1}$ at the end of each string. After $j$ strings
+the state has the form
+\[
+        -\frac{P^{r_j}}{S-\sum_{i=1}^j P^{r_i}},
+        \qquad ml=r_0>r_1>\cdots>r_j\ge1 .
+\]
+Each zero deletion lowers the exponent and $T^{-1}$ adds the
+negative numerator to the denominator. A scan to $-1$ now gives
+$H/(1+H)$, where
+\[
+            H=\sum_{i=1}^m P^{il}-\sum_{i=1}^{m-1}P^{r_i}.
+\]
+Applying $T^2$ on that last deletion gives $H/(1-H)$. We require
+$m$ more scans to one.
+
+For the correct guesses $r_i=(m-i)l$, $H=P^{ml}$ and each of
+these scans restores the code for $ml$. Otherwise some uncancelled
+negative term has least exponent $a$ not divisible by $l$, with
+$a<ml$. In $H+H^2+\cdots$ all exponents below $a$ are multiples
+of $l$, at most $m-1$ of them positive and below $a$. The nonzero
+coefficients there are at most two because $m\le3$. At $a$ the
+coefficient is $-1$, since sums of the earlier exponents are
+multiples of $l$. The required scans cannot finish. Thus only
+the correct guesses complete the recovery.
+
+\subsection{Finite control and uniform bounds}
+
+A scan is a loop reading zeros with an exit reading its specified
+marker. A choice of the last zero in a string is implemented by
+an alternative edge on zero. The numbers of scans in each routine
+are fixed. Concatenation identifies terminal and initial vertices
+of successive routines, or copies their first edges at a branch.
+A test with no change of integer uses a full scan. Thus no
+transition without a digit is needed. A last full scan tests
+$n\ge2$ before arrival at a terminal vertex without exits.
+
+The negation after the scan to two is carried by a sign in the
+finite control. At a vertex storing $\sigma z$, $\sigma=\pm1$,
+we replace $a,e,b$ in \eqref{eq:edge} by $\sigma a,\sigma e,\sigma b$,
+using $T_{\sigma a}(\sigma z)=\sigma T_a(z)$. Each completed
+move \eqref{eq:ratiointeger} changes the sign once, at the
+destination of the scan to two. Increments and tests preserve
+the sign. We start with positive sign. On a successful reversed
+path to \eqref{eq:target} the counts of inverse $U$ and $V$
+moves agree,
+so the number of moves \eqref{eq:ratiointeger} is even. We may
+therefore accept only at the positive terminal copy and leave
+the negative copy as a dead end.
+
+The scan calculations bound the next digit through the first
+failure, including the three exceptional coefficients, by three
+in absolute value. For the claimed uniform rational representation,
+start with \eqref{eq:code}, whose numerator and denominator have
+coefficient sums in absolute value at most two. A zero deletion
+only divides a divisible numerator by $P$. A nonzero deletion
+replaces $N$ by $(N-eQ)/P$. A transformation $T_{jP}$ adds
+$jPN$ to $Q$, without changing $Q(0)=1$. In the norm given by
+the sum of absolute coefficients these operations have bounds
+from the triangle inequality and submultiplicativity. Between
+restored codes the number of nonzero deletions and changes is
+bounded by the fixed routines just described, even on a branch
+about to fail. The unbounded strings of zero deletions do not
+increase the norms. At each completed instruction we can use
+\eqref{eq:code} again. This gives an effective uniform bound
+independent of the integer and all guesses.
+
+Finally formal legality of a specified finite path and equality
+of the resulting rational functions can be checked exactly.
+Enumeration gives the upper bound, and \eqref{eq:target} the
+reduction. This completes the proof of Lemma~\ref{lem:program}.
+
+\section{A rational circuit with twelve vertices}\label{sec:example}
+
+We illustrate Construction~\ref{con:projection} on a polygon small
+enough to check the order of the factors, the normal displacements
+and the changes of frame explicitly. Each half of the circuit
+implements one optional diagonal letter. The example does not
+simulate a machine.
+
+Take $D=1/2$. Choose the first six polygon vertices in order as
+\[
+            (5,0),\ (4,3),\ (3,4),\ (0,5),\ (-3,4),\ (-4,3)
+\]
+and take their negatives in the same order for the rest. The inward
+normal at destination $i$ is $b_i=((w_i)_2,-(w_i)_1)\tr$.
+Take $h_i=d$, $\varepsilon=2^{-24}$, and start at $0$. On the
+first edge use $d=e_1$ and $e^\theta=2$ or $4$. On the second
+use $d=-e_1$ and $e^\theta=2$. Both have $a=\mu=1$ and identity
+frames. The next four are \eqref{eq:amplify} with $G=2$ and
+$e^\theta=8$. The second half has the same six sets of operations.
+Thus only vertices $3$ and $9$ have frame $\diag(2,1/2)$.
+At each of $1$ and $7$ we may choose $e^\theta$ independently
+from $\{2,4\}$, giving fourteen projections in all.
+
+For an explicit check of the scale in \eqref{eq:read}, the first
+edge has $w_1=(1,-3)\tr$, $b_1=(-3,-1)\tr$, $\gamma=1$.
+Taking $e^\theta=2$ gives $c=5/4$, $s=3/4$ and
+\[
+        C_1 w_1=(1/4,3/4,0)\tr,\qquad
+        \varepsilon C_1 b_1=(3/4,1/4,0)\tr .
+\]
+The normal supplies a positive least eigenvalue even though the
+spatial entry of $C_1 w_1$ exceeds its first entry.
+
+For each of the fourteen choices of $V_i$, ten vertices are
+possible sources of a jump. For the resulting $140$ matrices
+$A=V_iU_k$ define
+\[
+            b(A)=2A_{11}-\sum_{p,q=1}^3|A_{pq}|.
+\]
+On $t=1$ in $\LL$ both spatial coordinates have modulus at most
+one, so $m(AX)\ge b(A)$ by the triangle inequality. Direct
+rational substitution gives
+\[
+                  \min_{i,k,\ {\rm choices}} b(V_i U_k)
+                   =\frac{70367750127601}{83886080}
+             \qquad(k\ne i,i-1).
+\]
+For reproduction, compute $D_i$ in the order $1,\ldots,11,0$ by
+\eqref{eq:offset}. For each operation divide the second vector in
+\eqref{eq:read} by $\varepsilon$ to recover $C_i b_i$. Then
+\[
+        C_i=[\,C_i w_i\ \ C_i b_i\,][\,w_i\ \ b_i\,]^{-1}.
+\]
+Use \eqref{eq:maps} for the ten jump sources and take the minimum.
+Sources $i$ and $i-1$ give $I$ and $aH(d,\theta)$ respectively.
+
+Let $Z=P_0P_{11}\cdots P_1$ be the five-dimensional projection
+product for one circuit. In lexicographic order of the choices
+at $1$ and $7$, the four matrices $V_0 Z U_0$ have first rows
+\[
+        (16,0,0),\quad(20,12,0),\quad(20,12,0),\quad(34,30,0).
+\]
+Indeed a choice of $j$ diagonal letters acts by
+$16\HH(\diag(2^j,1))$. These finite checks illustrate the general
+identities. The uniform bounds for an arbitrary number of circuits
+are proved in Lemmas~\ref{lem:jump} and \ref{lem:paths}.
+
+\section*{Use of artificial intelligence}
+OpenAI language models were used through Codex to develop and
+check mathematical arguments, draft and revise the exposition,
+and prepare the computational checks. The model designation
+provided for this work is GPT-6.3 Astra. No formal verification
+of this article is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{AOW}
+S.~Almagor, J.~Ouaknine and J.~Worrell,
+The polytope-collision problem, in \emph{44th International
+Colloquium on Automata, Languages, and Programming},
+LIPIcs \textbf{80} (2017), 24:1--24:14.
+\doi{10.4230/LIPIcs.ICALP.2017.24}.
+
+\bibitem{BCV}
+F.~Blanchini, P.~Colaneri and M.~E.~Valcher,
+Co-positive Lyapunov functions for the stabilization of positive switched
+systems, \emph{IEEE Trans. Automat. Control} \textbf{57} (2012),
+3038--3050. \doi{10.1109/TAC.2012.2199169}.
+
+\bibitem{JM}
+R.~M.~Jungers and P.~Mason, On feedback stabilization of linear switched
+systems via switching signal control,
+\emph{SIAM J. Control Optim.} \textbf{55} (2017), 1179--1198.
+\doi{10.1137/15M1027802}. \arx{1601.08141}.
+
+\bibitem{Karp}
+R.~M.~Karp, Reducibility among combinatorial problems,
+in R.~E.~Miller and J.~W.~Thatcher (eds.),
+\emph{Complexity of Computer Computations}, Plenum, New York, 1972,
+85--103. \doi{10.1007/978-1-4684-2001-2_9}.
+
+\bibitem{DPRM}
+D.~Larchey-Wendling and Y.~Forster,
+Hilbert's tenth problem in Coq (extended version),
+\emph{Log. Methods Comput. Sci.} \textbf{18} (2022), no.~1, article~35.
+\doi{10.46298/lmcs-18(1:35)2022}.
+
+\bibitem{LZ}
+Y.~Lu and W.~Zhang, On switching stabilizability for continuous-time
+switched linear systems, \emph{IEEE Trans. Automat. Control}
+\textbf{61} (2016), 3515--3520.
+\doi{10.1109/TAC.2016.2514844}. \arx{1506.04194}.
+
+\bibitem{MS}
+T.~S.~Motzkin and E.~G.~Straus, Maxima for graphs and a new proof of
+a theorem of Tur\'an, \emph{Canad. J. Math.} \textbf{17} (1965),
+533--540. \doi{10.4153/CJM-1965-053-6}.
+
+\bibitem{Q}
+T.~Quartz, I.~O.~Shevchenko, H.~De Sterck and J.~Liu,
+Mortality is undecidable for $2\times2$ integer matrices,
+preprint, 2026. \arx{2611.06562v1}.
+
+\bibitem{SS}
+M.~Schaefer and D.~\v{S}tefankovi\v{c}, Beyond the existential theory
+of the reals, \emph{Theory Comput. Syst.} \textbf{68} (2024),
+195--226. \doi{10.1007/s00224-023-10151-x}. \arx{2210.00571}.
+
+\bibitem{Four}
+\emph{Mortality of 4 Planar Integer Matrices}, online note,
+section \emph{Two transfers, one load}, accessed 24 December 2026.
+\href{https://eternalist.moe/math/matrix_mortality/planar_mortality/}
+{eternalist.moe, Mathematics, Matrix Mortality}.
+
+\bibitem{VJ}
+N.~Vlassis and R.~M.~Jungers,
+Polytopic uncertainty for linear systems: New and old complexity results,
+\emph{Systems Control Lett.} \textbf{67} (2014), 9--13.
+\doi{10.1016/j.sysconle.2014.02.001}. \arx{1310.1930v2}.
+\end{thebibliography}
+\end{document}

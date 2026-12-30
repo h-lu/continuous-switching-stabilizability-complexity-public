@@ -1,0 +1,14 @@
+{
+  "challenge_module": "OpenSwitch.Polygon.Challenge",
+  "solution_module": "OpenSwitch.Polygon.Solution",
+  "theorem_names": [
+    "OpenLoop.optional_boosts",
+    "OpenLoop.polygon_paths",
+    "OpenLoop.polygon_effective"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

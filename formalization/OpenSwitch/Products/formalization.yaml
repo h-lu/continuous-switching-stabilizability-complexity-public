@@ -1,0 +1,128 @@
+version: v0.4
+project:
+  name: The exact complexity of stabilizing continuous-time linear systems by open-loop
+    switching — Finite products and all observation times
+  description: 'Exact Lean proofs of the open-loop decision problem for one time signal
+    for all starting states: the Products theorem group.'
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.OC
+  - math.DS
+  - cs.CC
+  - math.LO
+  msc2020:
+  - 93D15
+  - 93C30
+  - 68Q17
+  - 03D35
+sources:
+- title: The exact complexity of stabilizing continuous-time linear systems by open-loop
+    switching
+  authors:
+  - Haibo Lu
+  type: paper
+  id: https://github.com/h-lu/continuous-switching-stabilizability-complexity-public/blob/3bc287136bad4e1da6fd7a939ba40929f709a61e/paper/paper.pdf
+  location: 34-page version of 24 December 2026, 2.1, 2.2, 2.3
+  relationship: formalizes
+  note: Frozen source PDF, SHA-256 d57747405ce9bf785d959f36321ad9afc34809cdd66d488d53056ce6c5d9a637.
+  license: CC-BY-4.0
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and pinned Mathlib
+  notes: AI-assisted mathematical formalization and verification.
+review:
+  status: Independent statement review and local proof checks completed
+  notes: All 38 ordered targets have local positive proof evidence. Choice was freshly
+    replayed after the independently reviewed guard correction of target 17. The other
+    34 rely on verified source/dependency continuity and historical local checks.
+    Protected official CI is separate; registry acceptance is not claimed.
+alignment:
+  module: OpenSwitch.Products.Challenge
+  statements:
+  - source: 2.1, 2.2
+    lean: OpenLoop.transition_bounds
+    note: Proposition 2.2, background existence and finite real rates. The bound is
+      independent of the coefficient function and of the interval, even inside a hold.
+    status: proved
+    module: OpenSwitch.Products.Solution
+  - source: '2.2'
+    lean: OpenLoop.same_time_approximation
+    note: The fixed-time listed approximation in (2.2), for every free endpoint.
+    status: proved
+    module: OpenSwitch.Products.Solution
+  - source: '2.2'
+    lean: OpenLoop.finite_products
+    note: Proposition 2.2, the three greatest lower bounds and equality of the two
+      free values.
+    status: proved
+    module: OpenSwitch.Products.Solution
+  - source: '2.2'
+    lean: OpenLoop.period_test
+    note: Proposition 2.2 applied to a single legal period. The spectral test concerns
+      the given word itself. The decay bound on a successful repetition holds from
+      every s.
+    status: proved
+    module: OpenSwitch.Products.Solution
+  - source: 2.1, 2.2
+    lean: OpenLoop.stability_equivalences
+    note: Existence equivalences. No assertion that every successful signal is periodic
+      or has a uniform bound from arbitrary starting times.
+    status: proved
+    module: OpenSwitch.Products.Solution
+  - source: '2.3'
+    lean: OpenLoop.positive_search
+    note: Corollary 2.3. Preserving the original number of holds in a certificate
+      matters even for k = 1. The power used by the norm test is internal to the verifier.
+    status: proved
+    module: OpenSwitch.Products.Solution
+  - source: '2.3'
+    lean: OpenLoop.free_shift
+    note: Corollary 2.3, the effective rational threshold reduction in free time.
+    status: proved
+    module: OpenSwitch.Products.Solution
+  namespace: OpenLoop
+status:
+  scope: Closed Solution proof targets; the separate Challenge has intentional comparison-side
+    placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: OpenLoop.transition_bounds
+    file: OpenSwitch/Products/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Products/comparator.json
+  - declaration: OpenLoop.same_time_approximation
+    file: OpenSwitch/Products/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Products/comparator.json
+  - declaration: OpenLoop.finite_products
+    file: OpenSwitch/Products/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Products/comparator.json
+  - declaration: OpenLoop.period_test
+    file: OpenSwitch/Products/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Products/comparator.json
+  - declaration: OpenLoop.stability_equivalences
+    file: OpenSwitch/Products/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Products/comparator.json
+  - declaration: OpenLoop.positive_search
+    file: OpenSwitch/Products/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Products/comparator.json
+  - declaration: OpenLoop.free_shift
+    file: OpenSwitch/Products/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Products/comparator.json

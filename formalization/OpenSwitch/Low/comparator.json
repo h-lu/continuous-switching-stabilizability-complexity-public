@@ -1,0 +1,15 @@
+{
+  "challenge_module": "OpenSwitch.Low.Challenge",
+  "solution_module": "OpenSwitch.Low.Solution",
+  "theorem_names": [
+    "OpenLoop.theorem_C_five",
+    "OpenLoop.theorem_C_six",
+    "OpenLoop.cone_obstruction",
+    "OpenLoop.cone_undecidable"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

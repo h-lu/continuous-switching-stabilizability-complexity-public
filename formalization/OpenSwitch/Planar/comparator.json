@@ -1,0 +1,14 @@
+{
+  "challenge_module": "OpenSwitch.Planar.Challenge",
+  "solution_module": "OpenSwitch.Planar.Solution",
+  "theorem_names": [
+    "OpenLoop.scalar_formula",
+    "OpenLoop.planar_formula",
+    "OpenLoop.planar_polynomial"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "OpenSwitch.Letters.Challenge",
+  "solution_module": "OpenSwitch.Letters.Solution",
+  "theorem_names": [
+    "OpenLoop.planar_letters"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

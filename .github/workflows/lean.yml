@@ -1,0 +1,60 @@
+name: Lean formal verification
+on:
+  push:
+    branches: [main]
+    paths: ['formalization/**', '.github/workflows/lean.yml', 'LICENSE', 'PAPER-LICENSE.md', 'LICENSE-SCOPE.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comparator:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - config: formalization/OpenSwitch/Products/comparator.json
+            metadata: formalization/OpenSwitch/Products/formalization.yaml
+            request: os0020261230
+          - config: formalization/OpenSwitch/Graph/comparator.json
+            metadata: formalization/OpenSwitch/Graph/formalization.yaml
+            request: os0120261230
+          - config: formalization/OpenSwitch/Choice/comparator.json
+            metadata: formalization/OpenSwitch/Choice/formalization.yaml
+            request: os0220261230
+          - config: formalization/OpenSwitch/Returns/comparator.json
+            metadata: formalization/OpenSwitch/Returns/formalization.yaml
+            request: os0320261230
+          - config: formalization/OpenSwitch/Rounding/comparator.json
+            metadata: formalization/OpenSwitch/Rounding/formalization.yaml
+            request: os0420261230
+          - config: formalization/OpenSwitch/Planar/comparator.json
+            metadata: formalization/OpenSwitch/Planar/formalization.yaml
+            request: os0520261230
+          - config: formalization/OpenSwitch/Letters/comparator.json
+            metadata: formalization/OpenSwitch/Letters/formalization.yaml
+            request: os0620261230
+          - config: formalization/OpenSwitch/Digits/comparator.json
+            metadata: formalization/OpenSwitch/Digits/formalization.yaml
+            request: os0720261230
+          - config: formalization/OpenSwitch/Polygon/comparator.json
+            metadata: formalization/OpenSwitch/Polygon/formalization.yaml
+            request: os0820261230
+          - config: formalization/OpenSwitch/Readouts/comparator.json
+            metadata: formalization/OpenSwitch/Readouts/formalization.yaml
+            request: os0920261230
+          - config: formalization/OpenSwitch/Low/comparator.json
+            metadata: formalization/OpenSwitch/Low/formalization.yaml
+            request: os1020261230
+          - config: formalization/OpenSwitch/Gap/comparator.json
+            metadata: formalization/OpenSwitch/Gap/formalization.yaml
+            request: os1120261230
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: ${{ matrix.request }}
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: ${{ format('{{"project_path":"formalization","comparator_config_path":"{0}","formalization_metadata_path":"{1}","authorization_relationship":"I am a responsible author or maintainer"}}', matrix.config, matrix.metadata) }}

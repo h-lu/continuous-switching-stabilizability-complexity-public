@@ -1,0 +1,80 @@
+version: v0.4
+project:
+  name: The exact complexity of stabilizing continuous-time linear systems by open-loop
+    switching — Square and sign readouts on the actual constructions
+  description: 'Exact Lean proofs of the open-loop decision problem for one time signal
+    for all starting states: the Readouts theorem group.'
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.OC
+  - math.DS
+  - cs.CC
+  - math.LO
+  msc2020:
+  - 93D15
+  - 93C30
+  - 68Q17
+  - 03D35
+sources:
+- title: The exact complexity of stabilizing continuous-time linear systems by open-loop
+    switching
+  authors:
+  - Haibo Lu
+  type: paper
+  id: https://github.com/h-lu/continuous-switching-stabilizability-complexity-public/blob/3bc287136bad4e1da6fd7a939ba40929f709a61e/paper/paper.pdf
+  location: 34-page version of 24 December 2026, 9.1, 9.4, 9.2
+  relationship: formalizes
+  note: Frozen source PDF, SHA-256 d57747405ce9bf785d959f36321ad9afc34809cdd66d488d53056ce6c5d9a637.
+  license: CC-BY-4.0
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and pinned Mathlib
+  notes: AI-assisted mathematical formalization and verification.
+review:
+  status: Independent statement review and local proof checks completed
+  notes: All 38 ordered targets have local positive proof evidence. Choice was freshly
+    replayed after the independently reviewed guard correction of target 17. The other
+    34 rely on verified source/dependency continuity and historical local checks.
+    Protected official CI is separate; registry acceptance is not claimed.
+alignment:
+  module: OpenSwitch.Readouts.Challenge
+  statements:
+  - source: 9.1, 9.4
+    lean: OpenLoop.square_readout
+    note: Lemma 9.1 and the five-dimensional part of Proposition 9.4. One fixed polygon
+      handles every n ≥ 2. The height condition uses twice the list length.
+    status: proved
+    module: OpenSwitch.Readouts.Solution
+  - source: 9.2, 9.4
+    lean: OpenLoop.sign_readout
+    note: Lemma 9.2 and the other parts of Proposition 9.4. The entire circuits, not
+      just the decision bit or a real-valued existence witness, are computable from
+      the input.
+    status: proved
+    module: OpenSwitch.Readouts.Solution
+  namespace: OpenLoop
+status:
+  scope: Closed Solution proof targets; the separate Challenge has intentional comparison-side
+    placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: OpenLoop.square_readout
+    file: OpenSwitch/Readouts/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Readouts/comparator.json
+  - declaration: OpenLoop.sign_readout
+    file: OpenSwitch/Readouts/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Readouts/comparator.json

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "OpenSwitch.Digits.Challenge",
+  "solution_module": "OpenSwitch.Digits.Solution",
+  "theorem_names": [
+    "OpenLoop.digit_program"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "OpenSwitch.Choice.Challenge",
+  "solution_module": "OpenSwitch.Choice.Solution",
+  "theorem_names": [
+    "OpenLoop.static_complete",
+    "OpenLoop.static_fixed",
+    "OpenLoop.theorem_B_one",
+    "OpenLoop.theorem_B_many"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,101 @@
+version: v0.4
+project:
+  name: The exact complexity of stabilizing continuous-time linear systems by open-loop
+    switching — Rank-one returns and positive coordinates
+  description: 'Exact Lean proofs of the open-loop decision problem for one time signal
+    for all starting states: the Returns theorem group.'
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.OC
+  - math.DS
+  - cs.CC
+  - math.LO
+  msc2020:
+  - 93D15
+  - 93C30
+  - 68Q17
+  - 03D35
+sources:
+- title: The exact complexity of stabilizing continuous-time linear systems by open-loop
+    switching
+  authors:
+  - Haibo Lu
+  type: paper
+  id: https://github.com/h-lu/continuous-switching-stabilizability-complexity-public/blob/3bc287136bad4e1da6fd7a939ba40929f709a61e/paper/paper.pdf
+  location: 34-page version of 24 December 2026, 5.1, 5.2, 5.3
+  relationship: formalizes
+  note: Frozen source PDF, SHA-256 d57747405ce9bf785d959f36321ad9afc34809cdd66d488d53056ce6c5d9a637.
+  license: CC-BY-4.0
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and pinned Mathlib
+  notes: AI-assisted mathematical formalization and verification.
+review:
+  status: Independent statement review and local proof checks completed
+  notes: All 38 ordered targets have local positive proof evidence. Choice was freshly
+    replayed after the independently reviewed guard correction of target 17. The other
+    34 rely on verified source/dependency continuity and historical local checks.
+    Protected official CI is separate; registry acceptance is not claimed.
+alignment:
+  module: OpenSwitch.Returns.Challenge
+  statements:
+  - source: '5.1'
+    lean: OpenLoop.obstruction_by_return
+    note: Lemma 5.1, first part. Every positive real duration is quantified before
+      passing to arbitrary measurable endpoints in the enlarged hull. Includes the
+      constrained listed version in the proof.
+    status: proved
+    module: OpenSwitch.Returns.Solution
+  - source: '5.1'
+    lean: OpenLoop.success_by_return
+    note: Lemma 5.1, fixed holds, free rescaling and the zero-gain endpoint. The last
+      clause admits the return already inside X and covers all clocks of Definition
+      2.1.
+    status: proved
+    module: OpenSwitch.Returns.Solution
+  - source: '5.2'
+    lean: OpenLoop.positive_lift
+    note: Construction 5.2. The choices work for all rational rows in a fixed bounded
+      box. The uniform assertion covers the normalized rows used in the proof of B.
+    status: proved
+    module: OpenSwitch.Returns.Solution
+  - source: '5.3'
+    lean: OpenLoop.sine_example
+    note: Example 5.3. The exact auxiliary gain, all listed grid evaluations, the
+      physical pair, the open segment and both switching conclusions.
+    status: proved
+    module: OpenSwitch.Returns.Solution
+  namespace: OpenLoop
+status:
+  scope: Closed Solution proof targets; the separate Challenge has intentional comparison-side
+    placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: OpenLoop.obstruction_by_return
+    file: OpenSwitch/Returns/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Returns/comparator.json
+  - declaration: OpenLoop.success_by_return
+    file: OpenSwitch/Returns/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Returns/comparator.json
+  - declaration: OpenLoop.positive_lift
+    file: OpenSwitch/Returns/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Returns/comparator.json
+  - declaration: OpenLoop.sine_example
+    file: OpenSwitch/Returns/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Returns/comparator.json

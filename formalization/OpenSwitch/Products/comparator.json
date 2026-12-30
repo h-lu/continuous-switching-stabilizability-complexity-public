@@ -1,0 +1,18 @@
+{
+  "challenge_module": "OpenSwitch.Products.Challenge",
+  "solution_module": "OpenSwitch.Products.Solution",
+  "theorem_names": [
+    "OpenLoop.transition_bounds",
+    "OpenLoop.same_time_approximation",
+    "OpenLoop.finite_products",
+    "OpenLoop.period_test",
+    "OpenLoop.stability_equivalences",
+    "OpenLoop.positive_search",
+    "OpenLoop.free_shift"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

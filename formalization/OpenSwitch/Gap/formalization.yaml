@@ -1,0 +1,70 @@
+version: v0.4
+project:
+  name: The exact complexity of stabilizing continuous-time linear systems by open-loop
+    switching — Theorem 9.3 and the finite zero
+  description: 'Exact Lean proofs of the open-loop decision problem for one time signal
+    for all starting states: the Gap theorem group.'
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.OC
+  - math.DS
+  - cs.CC
+  - math.LO
+  msc2020:
+  - 93D15
+  - 93C30
+  - 68Q17
+  - 03D35
+sources:
+- title: The exact complexity of stabilizing continuous-time linear systems by open-loop
+    switching
+  authors:
+  - Haibo Lu
+  type: paper
+  id: https://github.com/h-lu/continuous-switching-stabilizability-complexity-public/blob/3bc287136bad4e1da6fd7a939ba40929f709a61e/paper/paper.pdf
+  location: 34-page version of 24 December 2026, 9.3, 9.4
+  relationship: formalizes
+  note: Frozen source PDF, SHA-256 d57747405ce9bf785d959f36321ad9afc34809cdd66d488d53056ce6c5d9a637.
+  license: CC-BY-4.0
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and pinned Mathlib
+  notes: AI-assisted mathematical formalization and verification.
+review:
+  status: Independent statement review and local proof checks completed
+  notes: All 38 ordered targets have local positive proof evidence. Choice was freshly
+    replayed after the independently reviewed guard correction of target 17. The other
+    34 rely on verified source/dependency continuity and historical local checks.
+    Protected official CI is separate; registry acceptance is not claimed.
+alignment:
+  module: OpenSwitch.Gap.Challenge
+  statements:
+  - source: 9.3, 9.4
+    lean: OpenLoop.theorem_9_3
+    note: Theorem 9.3 with Proposition 9.4. The proof must produce the finite zero
+      before the scalar shift, as well as the two-sided promised map and the undecidability
+      result. The clock and control quantifiers occur inside the fixed choice of reduction.
+    status: proved
+    module: OpenSwitch.Gap.Solution
+  namespace: OpenLoop
+status:
+  scope: Closed Solution proof targets; the separate Challenge has intentional comparison-side
+    placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: OpenLoop.theorem_9_3
+    file: OpenSwitch/Gap/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Gap/comparator.json

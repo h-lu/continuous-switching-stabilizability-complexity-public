@@ -1,0 +1,15 @@
+{
+  "challenge_module": "OpenSwitch.Returns.Challenge",
+  "solution_module": "OpenSwitch.Returns.Solution",
+  "theorem_names": [
+    "OpenLoop.obstruction_by_return",
+    "OpenLoop.success_by_return",
+    "OpenLoop.positive_lift",
+    "OpenLoop.sine_example"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

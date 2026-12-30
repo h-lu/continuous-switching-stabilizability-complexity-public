@@ -1,0 +1,12 @@
+{
+  "challenge_module": "OpenSwitch.Gap.Challenge",
+  "solution_module": "OpenSwitch.Gap.Solution",
+  "theorem_names": [
+    "OpenLoop.theorem_9_3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

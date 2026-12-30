@@ -1,0 +1,99 @@
+version: v0.4
+project:
+  name: The exact complexity of stabilizing continuous-time linear systems by open-loop
+    switching — Theorem B and the static decision problem
+  description: 'Exact Lean proofs of the open-loop decision problem for one time signal
+    for all starting states: the Choice theorem group.'
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.OC
+  - math.DS
+  - cs.CC
+  - math.LO
+  msc2020:
+  - 93D15
+  - 93C30
+  - 68Q17
+  - 03D35
+sources:
+- title: The exact complexity of stabilizing continuous-time linear systems by open-loop
+    switching
+  authors:
+  - Haibo Lu
+  type: paper
+  id: https://github.com/h-lu/continuous-switching-stabilizability-complexity-public/blob/3bc287136bad4e1da6fd7a939ba40929f709a61e/paper/paper.pdf
+  location: 34-page version of 24 December 2026, 4.1, 4.2, B, 2.3
+  relationship: formalizes
+  note: Frozen source PDF, SHA-256 d57747405ce9bf785d959f36321ad9afc34809cdd66d488d53056ce6c5d9a637.
+  license: CC-BY-4.0
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and pinned Mathlib
+  notes: AI-assisted mathematical formalization and verification.
+review:
+  status: Independent statement review and local proof checks completed
+  notes: All 38 ordered targets have local positive proof evidence. Choice was freshly
+    replayed after the independently reviewed guard correction of target 17. The other
+    34 rely on verified source/dependency continuity and historical local checks.
+    Protected official CI is separate; registry acceptance is not claimed.
+alignment:
+  module: OpenSwitch.Choice.Challenge
+  statements:
+  - source: '4.1'
+    lean: OpenLoop.static_complete
+    note: Proposition 4.1. The general and the restricted languages include their
+      membership reductions to the existential theory of the reals.
+    status: proved
+    module: OpenSwitch.Choice.Solution
+  - source: '4.2'
+    lean: OpenLoop.static_fixed
+    note: Proposition 4.2. The algorithm may depend on one fixed parameter. The other
+      parameter and all matrix entries are part of the bit input.
+    status: proved
+    module: OpenSwitch.Choice.Solution
+  - source: B, 4.1, 4.2
+    lean: OpenLoop.theorem_B_one
+    note: Theorem B, one convexified piece with free duration.
+    status: proved
+    module: OpenSwitch.Choice.Solution
+  - source: B, 2.3
+    lean: OpenLoop.theorem_B_many
+    note: Theorem B and the minimum-dwell extension following its proof. The two-piece
+      witnesses, the free listed equivalence, and the effective fixed-size construction
+      are required of one and the same map, independent of k and the physical dwell.
+    status: proved
+    module: OpenSwitch.Choice.Solution
+  namespace: OpenLoop
+status:
+  scope: Closed Solution proof targets; the separate Challenge has intentional comparison-side
+    placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: OpenLoop.static_complete
+    file: OpenSwitch/Choice/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Choice/comparator.json
+  - declaration: OpenLoop.static_fixed
+    file: OpenSwitch/Choice/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Choice/comparator.json
+  - declaration: OpenLoop.theorem_B_one
+    file: OpenSwitch/Choice/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Choice/comparator.json
+  - declaration: OpenLoop.theorem_B_many
+    file: OpenSwitch/Choice/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Choice/comparator.json

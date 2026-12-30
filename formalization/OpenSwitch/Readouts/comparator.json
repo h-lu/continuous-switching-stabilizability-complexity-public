@@ -1,0 +1,13 @@
+{
+  "challenge_module": "OpenSwitch.Readouts.Challenge",
+  "solution_module": "OpenSwitch.Readouts.Solution",
+  "theorem_names": [
+    "OpenLoop.square_readout",
+    "OpenLoop.sign_readout"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

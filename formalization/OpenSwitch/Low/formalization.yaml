@@ -1,0 +1,100 @@
+version: v0.4
+project:
+  name: The exact complexity of stabilizing continuous-time linear systems by open-loop
+    switching — Theorem C, full Lie algebras and the cone test
+  description: 'Exact Lean proofs of the open-loop decision problem for one time signal
+    for all starting states: the Low theorem group.'
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.OC
+  - math.DS
+  - cs.CC
+  - math.LO
+  msc2020:
+  - 93D15
+  - 93C30
+  - 68Q17
+  - 03D35
+sources:
+- title: The exact complexity of stabilizing continuous-time linear systems by open-loop
+    switching
+  authors:
+  - Haibo Lu
+  type: paper
+  id: https://github.com/h-lu/continuous-switching-stabilizability-complexity-public/blob/3bc287136bad4e1da6fd7a939ba40929f709a61e/paper/paper.pdf
+  location: 34-page version of 24 December 2026, C, 9.4, 9.5
+  relationship: formalizes
+  note: Frozen source PDF, SHA-256 d57747405ce9bf785d959f36321ad9afc34809cdd66d488d53056ce6c5d9a637.
+  license: CC-BY-4.0
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and pinned Mathlib
+  notes: AI-assisted mathematical formalization and verification.
+review:
+  status: Independent statement review and local proof checks completed
+  notes: All 38 ordered targets have local positive proof evidence. Choice was freshly
+    replayed after the independently reviewed guard correction of target 17. The other
+    34 rely on verified source/dependency continuity and historical local checks.
+    Protected official CI is separate; registry acceptance is not claimed.
+alignment:
+  module: OpenSwitch.Low.Challenge
+  statements:
+  - source: C, 9.4
+    lean: OpenLoop.theorem_C_five
+    note: Theorem C and Proposition 9.4 in dimension five. All ordinary projections
+      and the explicit common cone are fixed before the input. The map varies only
+      the last projection and is the same for all timing rules.
+    status: proved
+    module: OpenSwitch.Low.Solution
+  - source: C, 9.4
+    lean: OpenLoop.theorem_C_six
+    note: Theorem C and Proposition 9.4 in dimension six. The same list length works
+      for the unrestricted shape and the full strictly Metzler input language.
+    status: proved
+    module: OpenSwitch.Low.Solution
+  - source: '9.5'
+    lean: OpenLoop.cone_obstruction
+    note: Proposition 9.5 for every real list in every positive dimension. The witness
+      is chosen before the whole unbounded family of finite words.
+    status: proved
+    module: OpenSwitch.Low.Solution
+  - source: 9.5, C
+    lean: OpenLoop.cone_undecidable
+    note: The undecidable unit-vector test after Proposition 9.5. The same fixed-size
+      promise remains undecidable on explicit polygon cones, supplied or omitted.
+    status: proved
+    module: OpenSwitch.Low.Solution
+  namespace: OpenLoop
+status:
+  scope: Closed Solution proof targets; the separate Challenge has intentional comparison-side
+    placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: OpenLoop.theorem_C_five
+    file: OpenSwitch/Low/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Low/comparator.json
+  - declaration: OpenLoop.theorem_C_six
+    file: OpenSwitch/Low/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Low/comparator.json
+  - declaration: OpenLoop.cone_obstruction
+    file: OpenSwitch/Low/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Low/comparator.json
+  - declaration: OpenLoop.cone_undecidable
+    file: OpenSwitch/Low/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Low/comparator.json

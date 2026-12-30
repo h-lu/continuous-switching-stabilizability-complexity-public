@@ -1,0 +1,17 @@
+{
+  "challenge_module": "OpenSwitch.Graph.Challenge",
+  "solution_module": "OpenSwitch.Graph.Solution",
+  "theorem_names": [
+    "OpenLoop.symmetric_comparison",
+    "OpenLoop.theorem_A_rate",
+    "OpenLoop.theorem_A_complexity",
+    "OpenLoop.symmetric_complexity",
+    "OpenLoop.shortest_listed",
+    "OpenLoop.listed_dwell_cost"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

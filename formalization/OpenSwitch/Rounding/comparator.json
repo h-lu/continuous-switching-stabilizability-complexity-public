@@ -1,0 +1,13 @@
+{
+  "challenge_module": "OpenSwitch.Rounding.Challenge",
+  "solution_module": "OpenSwitch.Rounding.Solution",
+  "theorem_names": [
+    "OpenLoop.strict_rounding",
+    "OpenLoop.integer_simulation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

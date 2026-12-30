@@ -1,0 +1,365 @@
+version: v0.4
+project:
+  name: The exact complexity of stabilizing continuous-time linear systems by open-loop
+    switching
+  description: 'Exact Lean proofs of the open-loop decision problem for one time signal
+    for all starting states: 38 targets in 12 groups including the principal theorems
+    A, B and C.'
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.OC
+  - math.DS
+  - cs.CC
+  - math.LO
+  msc2020:
+  - 93D15
+  - 93C30
+  - 68Q17
+  - 03D35
+sources:
+- title: The exact complexity of stabilizing continuous-time linear systems by open-loop
+    switching
+  authors:
+  - Haibo Lu
+  type: paper
+  id: https://github.com/h-lu/continuous-switching-stabilizability-complexity-public/blob/3bc287136bad4e1da6fd7a939ba40929f709a61e/paper/paper.pdf
+  location: 34-page version of 24 December 2026, 2.1, 2.2, 2.3, 3.1, A, 3.2, 3.3,
+    3.4, 4.1, 4.2, B, 5.1, 5.2, 5.3, 5.4, 6.1, 7.1, 7.2, 8.1, 8.2, 8.3, 8.4, 9.1,
+    9.4, 9.2, C, 9.5, 9.3
+  relationship: formalizes
+  note: Frozen source PDF, SHA-256 d57747405ce9bf785d959f36321ad9afc34809cdd66d488d53056ce6c5d9a637.
+  license: CC-BY-4.0
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and pinned Mathlib
+  notes: AI-assisted mathematical formalization and verification.
+review:
+  status: Independent statement review and local proof checks completed
+  notes: All 38 ordered targets have local positive proof evidence. Choice was freshly
+    replayed after the independently reviewed guard correction of target 17. The other
+    34 rely on verified source/dependency continuity and historical local checks.
+    Protected official CI is separate; registry acceptance is not claimed.
+status:
+  scope: Closed Solution proof targets; the separate Challenge has intentional comparison-side
+    placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: OpenLoop.transition_bounds
+    file: OpenSwitch/Products/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Products/comparator.json
+  - declaration: OpenLoop.same_time_approximation
+    file: OpenSwitch/Products/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Products/comparator.json
+  - declaration: OpenLoop.finite_products
+    file: OpenSwitch/Products/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Products/comparator.json
+  - declaration: OpenLoop.period_test
+    file: OpenSwitch/Products/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Products/comparator.json
+  - declaration: OpenLoop.stability_equivalences
+    file: OpenSwitch/Products/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Products/comparator.json
+  - declaration: OpenLoop.positive_search
+    file: OpenSwitch/Products/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Products/comparator.json
+  - declaration: OpenLoop.free_shift
+    file: OpenSwitch/Products/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Products/comparator.json
+  - declaration: OpenLoop.symmetric_comparison
+    file: OpenSwitch/Graph/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Graph/comparator.json
+  - declaration: OpenLoop.theorem_A_rate
+    file: OpenSwitch/Graph/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Graph/comparator.json
+  - declaration: OpenLoop.theorem_A_complexity
+    file: OpenSwitch/Graph/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Graph/comparator.json
+  - declaration: OpenLoop.symmetric_complexity
+    file: OpenSwitch/Graph/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Graph/comparator.json
+  - declaration: OpenLoop.shortest_listed
+    file: OpenSwitch/Graph/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Graph/comparator.json
+  - declaration: OpenLoop.listed_dwell_cost
+    file: OpenSwitch/Graph/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Graph/comparator.json
+  - declaration: OpenLoop.static_complete
+    file: OpenSwitch/Choice/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Choice/comparator.json
+  - declaration: OpenLoop.static_fixed
+    file: OpenSwitch/Choice/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Choice/comparator.json
+  - declaration: OpenLoop.theorem_B_one
+    file: OpenSwitch/Choice/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Choice/comparator.json
+  - declaration: OpenLoop.theorem_B_many
+    file: OpenSwitch/Choice/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Choice/comparator.json
+  - declaration: OpenLoop.obstruction_by_return
+    file: OpenSwitch/Returns/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Returns/comparator.json
+  - declaration: OpenLoop.success_by_return
+    file: OpenSwitch/Returns/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Returns/comparator.json
+  - declaration: OpenLoop.positive_lift
+    file: OpenSwitch/Returns/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Returns/comparator.json
+  - declaration: OpenLoop.sine_example
+    file: OpenSwitch/Returns/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Returns/comparator.json
+  - declaration: OpenLoop.strict_rounding
+    file: OpenSwitch/Rounding/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Rounding/comparator.json
+  - declaration: OpenLoop.integer_simulation
+    file: OpenSwitch/Rounding/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Rounding/comparator.json
+  - declaration: OpenLoop.scalar_formula
+    file: OpenSwitch/Planar/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Planar/comparator.json
+  - declaration: OpenLoop.planar_formula
+    file: OpenSwitch/Planar/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Planar/comparator.json
+  - declaration: OpenLoop.planar_polynomial
+    file: OpenSwitch/Planar/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Planar/comparator.json
+  - declaration: OpenLoop.planar_letters
+    file: OpenSwitch/Letters/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Letters/comparator.json
+  - declaration: OpenLoop.digit_program
+    file: OpenSwitch/Digits/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Digits/comparator.json
+  - declaration: OpenLoop.optional_boosts
+    file: OpenSwitch/Polygon/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Polygon/comparator.json
+  - declaration: OpenLoop.polygon_paths
+    file: OpenSwitch/Polygon/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Polygon/comparator.json
+  - declaration: OpenLoop.polygon_effective
+    file: OpenSwitch/Polygon/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Polygon/comparator.json
+  - declaration: OpenLoop.square_readout
+    file: OpenSwitch/Readouts/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Readouts/comparator.json
+  - declaration: OpenLoop.sign_readout
+    file: OpenSwitch/Readouts/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Readouts/comparator.json
+  - declaration: OpenLoop.theorem_C_five
+    file: OpenSwitch/Low/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Low/comparator.json
+  - declaration: OpenLoop.theorem_C_six
+    file: OpenSwitch/Low/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Low/comparator.json
+  - declaration: OpenLoop.cone_obstruction
+    file: OpenSwitch/Low/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Low/comparator.json
+  - declaration: OpenLoop.cone_undecidable
+    file: OpenSwitch/Low/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Low/comparator.json
+  - declaration: OpenLoop.theorem_9_3
+    file: OpenSwitch/Gap/Solution.lean
+    sorry_count: 0
+    comparator_config: OpenSwitch/Gap/comparator.json
+alignment:
+  namespace: OpenLoop
+  statements:
+  - source: Definition 2.1 and Proposition 2.2, analytic prerequisites
+    lean: OpenLoop.transition_bounds
+    module: OpenSwitch.Products.Solution
+    status: proved
+  - source: Proposition 2.2, equation (2.2)
+    lean: OpenLoop.same_time_approximation
+    module: OpenSwitch.Products.Solution
+    status: proved
+  - source: Proposition 2.2, equation (2.1)
+    lean: OpenLoop.finite_products
+    module: OpenSwitch.Products.Solution
+    status: proved
+  - source: Proposition 2.2, repetition and bounded pieces
+    lean: OpenLoop.period_test
+    module: OpenSwitch.Products.Solution
+    status: proved
+  - source: Definition 2.1 and Proposition 2.2
+    lean: OpenLoop.stability_equivalences
+    module: OpenSwitch.Products.Solution
+    status: proved
+  - source: Corollary 2.3, enumeration
+    lean: OpenLoop.positive_search
+    module: OpenSwitch.Products.Solution
+    status: proved
+  - source: Corollary 2.3, free threshold
+    lean: OpenLoop.free_shift
+    module: OpenSwitch.Products.Solution
+    status: proved
+  - source: Proposition 3.1, equations (3.1)-(3.4)
+    lean: OpenLoop.symmetric_comparison
+    module: OpenSwitch.Graph.Solution
+    status: proved
+  - source: Theorem A, equation (1.2), Proposition 3.1
+    lean: OpenLoop.theorem_A_rate
+    module: OpenSwitch.Graph.Solution
+    status: proved
+  - source: Theorem A, decision and graph coding
+    lean: OpenLoop.theorem_A_complexity
+    module: OpenSwitch.Graph.Solution
+    status: proved
+  - source: Corollary 3.2
+    lean: OpenLoop.symmetric_complexity
+    module: OpenSwitch.Graph.Solution
+    status: proved
+  - source: Corollary 3.3
+    lean: OpenLoop.shortest_listed
+    module: OpenSwitch.Graph.Solution
+    status: proved
+  - source: Proposition 3.4
+    lean: OpenLoop.listed_dwell_cost
+    module: OpenSwitch.Graph.Solution
+    status: proved
+  - source: Proposition 4.1
+    lean: OpenLoop.static_complete
+    module: OpenSwitch.Choice.Solution
+    status: proved
+  - source: Proposition 4.2
+    lean: OpenLoop.static_fixed
+    module: OpenSwitch.Choice.Solution
+    status: proved
+  - source: Theorem B, one piece and Propositions 4.1-4.2
+    lean: OpenLoop.theorem_B_one
+    module: OpenSwitch.Choice.Solution
+    status: proved
+  - source: Theorem B, k ≥ 2 and dwell extension
+    lean: OpenLoop.theorem_B_many
+    module: OpenSwitch.Choice.Solution
+    status: proved
+  - source: Lemma 5.1, obstruction
+    lean: OpenLoop.obstruction_by_return
+    module: OpenSwitch.Returns.Solution
+    status: proved
+  - source: Lemma 5.1, success and commuting consequence
+    lean: OpenLoop.success_by_return
+    module: OpenSwitch.Returns.Solution
+    status: proved
+  - source: Construction 5.2, equations (5.3)-(5.4)
+    lean: OpenLoop.positive_lift
+    module: OpenSwitch.Returns.Solution
+    status: proved
+  - source: Example 5.3
+    lean: OpenLoop.sine_example
+    module: OpenSwitch.Returns.Solution
+    status: proved
+  - source: Lemma 5.4 and equations (5.5)-(5.6)
+    lean: OpenLoop.strict_rounding
+    module: OpenSwitch.Rounding.Solution
+    status: proved
+  - source: Theorem B, Lemma 5.4 and equation (5.7)
+    lean: OpenLoop.integer_simulation
+    module: OpenSwitch.Rounding.Solution
+    status: proved
+  - source: Scalar result preceding Proposition 6.1
+    lean: OpenLoop.scalar_formula
+    module: OpenSwitch.Planar.Solution
+    status: proved
+  - source: Proposition 6.1, equation (6.1)
+    lean: OpenLoop.planar_formula
+    module: OpenSwitch.Planar.Solution
+    status: proved
+  - source: Proposition 6.1, strict decision
+    lean: OpenLoop.planar_polynomial
+    module: OpenSwitch.Planar.Solution
+    status: proved
+  - source: Lemma 7.1, both reductions
+    lean: OpenLoop.planar_letters
+    module: OpenSwitch.Letters.Solution
+    status: proved
+  - source: Lemma 7.2, equation (7.4), Appendix A
+    lean: OpenLoop.digit_program
+    module: OpenSwitch.Digits.Solution
+    status: proved
+  - source: Lemma 8.1
+    lean: OpenLoop.optional_boosts
+    module: OpenSwitch.Polygon.Solution
+    status: proved
+  - source: Construction 8.2 and Lemmas 8.3-8.4
+    lean: OpenLoop.polygon_paths
+    module: OpenSwitch.Polygon.Solution
+    status: proved
+  - source: Construction 8.2, effective choices in Lemmas 8.3-8.4
+    lean: OpenLoop.polygon_effective
+    module: OpenSwitch.Polygon.Solution
+    status: proved
+  - source: Lemma 9.1 and Proposition 9.4
+    lean: OpenLoop.square_readout
+    module: OpenSwitch.Readouts.Solution
+    status: proved
+  - source: Lemma 9.2 and Proposition 9.4
+    lean: OpenLoop.sign_readout
+    module: OpenSwitch.Readouts.Solution
+    status: proved
+  - source: Theorem C, five dimensions and Proposition 9.4
+    lean: OpenLoop.theorem_C_five
+    module: OpenSwitch.Low.Solution
+    status: proved
+  - source: Theorem C, six dimensions and Proposition 9.4
+    lean: OpenLoop.theorem_C_six
+    module: OpenSwitch.Low.Solution
+    status: proved
+  - source: Proposition 9.5, equation (9.10)
+    lean: OpenLoop.cone_obstruction
+    module: OpenSwitch.Low.Solution
+    status: proved
+  - source: Consequence of Proposition 9.5 and Theorem C
+    lean: OpenLoop.cone_undecidable
+    module: OpenSwitch.Low.Solution
+    status: proved
+  - source: Theorem 9.3 and Proposition 9.4
+    lean: OpenLoop.theorem_9_3
+    module: OpenSwitch.Gap.Solution
+    status: proved

@@ -1,0 +1,324 @@
+{
+  "Hilbert10.Computability": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Computability.lean",
+    "local_sha256": "9a8ba15fd2fa0b6cc5d320b9c33a0f1f20ad4d211ce4bc5fe9e85ebcff18c03a",
+    "source": "Vendor/Hilbert10/Computability.lean",
+    "source_sha256": "b3ccea77b54a77b191ece94df0f9214abaec042d64a3eb8191a55f03799e68b4"
+  },
+  "Hilbert10.DPRM": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/DPRM.lean",
+    "local_sha256": "9ff3745546fcf79bf15f01cf25cac44e51ffa706cff4f888943a287951637602",
+    "source": "Vendor/Hilbert10/DPRM.lean",
+    "source_sha256": "d5a61904aadf021a20fbf0cc4b264b7c3c6d96ba6c58ef59e666dab5900bfee8"
+  },
+  "Hilbert10.DiophToRE": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/DiophToRE.lean",
+    "local_sha256": "5968ff19f6c19ab53104ba1e11dfd134cd1a4bc0f5824e3e0b172e0569303249",
+    "source": "Vendor/Hilbert10/DiophToRE.lean",
+    "source_sha256": "957666d59a98e9f44a7e84d0101bb4879a57d58f180166ec6c213c9304db45f1"
+  },
+  "Hilbert10.ExistsCode": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/ExistsCode.lean",
+    "local_sha256": "57c01db5a692503a556d703e7efd0fe172a52cbc5cdd7d41a5a0b47fbe044b9d",
+    "source": "Vendor/Hilbert10/ExistsCode.lean",
+    "source_sha256": "2bd7b7e5501bf0ebc05bd277ce3fcf4642aae7b3487c21db416173d5cdde14e9"
+  },
+  "Hilbert10.ExistsCodeRepresents": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/ExistsCodeRepresents.lean",
+    "local_sha256": "954fbc073dffbd42ae806e1c571b6fe667f9d93d2791274bdf703f5ea24d7781",
+    "source": "Vendor/Hilbert10/ExistsCodeRepresents.lean",
+    "source_sha256": "d5b7377ffdcedc297467ea82f738cc4a0a4f863880376cc596b7362fd6037d3f"
+  },
+  "Hilbert10.Instantiate": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Instantiate.lean",
+    "local_sha256": "0f939d4af01d6397d00bb51d051cb57948b25fed5ad0c6088348d9fda479b45e",
+    "source": "Vendor/Hilbert10/Instantiate.lean",
+    "source_sha256": "e7c3869a1ed841c9e8fb39dcc55e6453948ef799b3cc86ef52b1633a30bbf074"
+  },
+  "Hilbert10.Internal.AcceptsDioph": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/AcceptsDioph.lean",
+    "local_sha256": "42a9c24956bb42269a90ddd3a49db787c1a1d8939018425c6792f9ea07c3d089",
+    "source": "Vendor/Hilbert10/Internal/AcceptsDioph.lean",
+    "source_sha256": "747faaf9cbfdb506f561699395a71f8ad3db077ec39ad377ad917575f29d5068"
+  },
+  "Hilbert10.Internal.BlockPacking": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/BlockPacking.lean",
+    "local_sha256": "b9754358df19cd9b17a96768db7809f5ac5be8686d016be52b75edf0a4de2f9c",
+    "source": "Vendor/Hilbert10/Internal/BlockPacking.lean",
+    "source_sha256": "59cecb017d1f0835c4b8c4c1a1ea5bc7742a77c109936cd9a935826162ec7977"
+  },
+  "Hilbert10.Internal.CleanScratch": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/CleanScratch.lean",
+    "local_sha256": "a2843effeae9d2ea5a759fe22b1f5989cfd6eb3d6e4cdd413bd694cf2e47604c",
+    "source": "Vendor/Hilbert10/Internal/CleanScratch.lean",
+    "source_sha256": "7d9ae8adab8051781394521dd2a547c019dcb8049d28b1debbc7339747528eb5"
+  },
+  "Hilbert10.Internal.CodeMachine": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/CodeMachine.lean",
+    "local_sha256": "740fcec99f564326af5f7b482af5d03d89ab5779abc61c3d95c8ab7486a69a34",
+    "source": "Vendor/Hilbert10/Internal/CodeMachine.lean",
+    "source_sha256": "c9c2c9d5c174a1448d1d1e4357e355c85128825d06923c6f315ad1fc48bfc97f"
+  },
+  "Hilbert10.Internal.CodePair": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/CodePair.lean",
+    "local_sha256": "e9197e3af017365f32b7dffd18a6677aa19048ab57f6b367b89c74f4b67d7870",
+    "source": "Vendor/Hilbert10/Internal/CodePair.lean",
+    "source_sha256": "91d7549e5858542da7d09987958cc1c9b542a3b0480fef29b497978e078ab391"
+  },
+  "Hilbert10.Internal.CodePrec": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/CodePrec.lean",
+    "local_sha256": "aca3529ff12ae0f4ee2bc562ed674340f8b9111d692b44506c1197654634a9e8",
+    "source": "Vendor/Hilbert10/Internal/CodePrec.lean",
+    "source_sha256": "ba29b03a56fd4f8b92d055f5d67b1bff4692ebc7fc1a1b60535053e1eb5b7b00"
+  },
+  "Hilbert10.Internal.CodeRfind": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/CodeRfind.lean",
+    "local_sha256": "a36e12cd6fc4426cfa41fe440992b199899c8b0ace50b6c843ed2a97b9a46fb3",
+    "source": "Vendor/Hilbert10/Internal/CodeRfind.lean",
+    "source_sha256": "18d5a36b544ff68d00e8fa99b2cb3d9255fea63672f889e384cbf6c3faec65ad"
+  },
+  "Hilbert10.Internal.ConfigCoding": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/ConfigCoding.lean",
+    "local_sha256": "3f3af5490b42bc809e554d1d4b8ce86c8e9325dd2accb2500e78e013a161528c",
+    "source": "Vendor/Hilbert10/Internal/ConfigCoding.lean",
+    "source_sha256": "d79542a9627bc5df1d7aa62b975d72cad11ee3de090062566028ff70497b8aea"
+  },
+  "Hilbert10.Internal.ConfigCodingDioph": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/ConfigCodingDioph.lean",
+    "local_sha256": "f137233e7261aab9f5c81aec788df36c2f521b2091dd1c214b4cd30331a4ad89",
+    "source": "Vendor/Hilbert10/Internal/ConfigCodingDioph.lean",
+    "source_sha256": "2c12deebc9f5934ce56688b475a98f9fa33220c2830e518d4a41c6066166cec6"
+  },
+  "Hilbert10.Internal.ExpDioph": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/ExpDioph.lean",
+    "local_sha256": "81c9180e48baa83924782a8fda6d677d5ecc3ea69a1c4cd95e5bf5a8c191c08a",
+    "source": "Vendor/Hilbert10/Internal/ExpDioph.lean",
+    "source_sha256": "097fcb36c38bd60c58a640f146d33956de007baa450eb20fee3aa81db6f0a1b7"
+  },
+  "Hilbert10.Internal.ExpDiophChoose": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/ExpDiophChoose.lean",
+    "local_sha256": "e7d6be26d23ea477e112b49b817809462c90ebf290101bb724f639ae7dfc3b3a",
+    "source": "Vendor/Hilbert10/Internal/ExpDiophChoose.lean",
+    "source_sha256": "4138fd31ea4265bb94ebfc9475dfd229b169f012075d06fe06cee6199345e967"
+  },
+  "Hilbert10.Internal.ForMathlib.BinarySubmask": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/ForMathlib/BinarySubmask.lean",
+    "local_sha256": "a803ee0796d38f75f76a3aa809a6cee5222ce401336d843a01d207f4fa59687d",
+    "source": "Vendor/Hilbert10/Internal/ForMathlib/BinarySubmask.lean",
+    "source_sha256": "663d495f2d74fc75333c7ca8e06a597d00ae7cd83db1ee7d1c9d7b1341edd5da"
+  },
+  "Hilbert10.Internal.ForMathlib.ChooseDigit": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/ForMathlib/ChooseDigit.lean",
+    "local_sha256": "7beb96accfd85969b59ba1226aeaad9aeee14e0744466ef52891d5cd997c6241",
+    "source": "Vendor/Hilbert10/Internal/ForMathlib/ChooseDigit.lean",
+    "source_sha256": "5639b3e775e98aefe95252b831a126e5cd6f39785301bf0d5268f77a73d46c7c"
+  },
+  "Hilbert10.Internal.ForMathlib.PairingEnumeration": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/ForMathlib/PairingEnumeration.lean",
+    "local_sha256": "7ea2091a53300e245c8caa3b7f457f9c34603a254ee7f42bf7d4c3a76ab5237b",
+    "source": "Vendor/Hilbert10/Internal/ForMathlib/PairingEnumeration.lean",
+    "source_sha256": "1a39ac0720b9924ba67989fec3879e5457e991bd57a721566a6a903cc0cc0ce2"
+  },
+  "Hilbert10.Internal.ForMathlib.PrimrecInt": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/ForMathlib/PrimrecInt.lean",
+    "local_sha256": "f8d4e49aab993c0edf431f4734e057b7d0c853e622985775f1203d60df2846ef",
+    "source": "Vendor/Hilbert10/Internal/ForMathlib/PrimrecInt.lean",
+    "source_sha256": "0c88b8a8e0a933de72962666fdf4830686500b1798677ac1468fbfe7b8b6824e"
+  },
+  "Hilbert10.Internal.ForMathlib.PrimrecNat": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/ForMathlib/PrimrecNat.lean",
+    "local_sha256": "fd43ba4f0663275935f0815328f3dab584c47a92acadc7bf8f8db18b0243df5e",
+    "source": "Vendor/Hilbert10/Internal/ForMathlib/PrimrecNat.lean",
+    "source_sha256": "c1be8474c1dbc7098625854e17b9e88f2fcee265f2c170785f04682f592d1a2c"
+  },
+  "Hilbert10.Internal.ForMathlib.SubmaskChoose": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/ForMathlib/SubmaskChoose.lean",
+    "local_sha256": "65c207b27384f0f1efda7e11bbdff80c3c50a5140713aa98da53d3a3e7140376",
+    "source": "Vendor/Hilbert10/Internal/ForMathlib/SubmaskChoose.lean",
+    "source_sha256": "8e99047cc3514e48cbbca35a6cc0333e54a8a9f0b328ba647774c3cea051c203"
+  },
+  "Hilbert10.Internal.PackedRun": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/PackedRun.lean",
+    "local_sha256": "f59c85e5128ebd6e0735a535191ed2199151a98f8c018fdd48726790258b33dd",
+    "source": "Vendor/Hilbert10/Internal/PackedRun.lean",
+    "source_sha256": "0b5d57edbade992c6096b58b2d3241b55384cce8ce355d40e7771f94ed3fcdf3"
+  },
+  "Hilbert10.Internal.RegisterMachine": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/RegisterMachine.lean",
+    "local_sha256": "9e4170dcb281694004cdacb7877bf0f8435645e0bee84970f91e9c4974c2810b",
+    "source": "Vendor/Hilbert10/Internal/RegisterMachine.lean",
+    "source_sha256": "e07fc24453adbb24368893086da90f28a1faac3d777647da74817b120cbfc56f"
+  },
+  "Hilbert10.Internal.RegisterMachineComp": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/RegisterMachineComp.lean",
+    "local_sha256": "90a95fc2ff21e0fd84c78561bbed0f1cf42faa8f25a1c5f9d77e2ee6c69818be",
+    "source": "Vendor/Hilbert10/Internal/RegisterMachineComp.lean",
+    "source_sha256": "1a65f5ff4351886a98c8922daa174ec87e05c907070ea0a34e93280f09d41633"
+  },
+  "Hilbert10.Internal.RegisterMachineMacros": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/RegisterMachineMacros.lean",
+    "local_sha256": "6900e769c0dc9f175a33f8f8537884c6463f8220d8b1af19ebc99957156778b1",
+    "source": "Vendor/Hilbert10/Internal/RegisterMachineMacros.lean",
+    "source_sha256": "2a0644ddbb9d70f0bf41a67c4a829f801d609f16123c17f64a070d9dd383f0f7"
+  },
+  "Hilbert10.Internal.RegisterMachinePair": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/RegisterMachinePair.lean",
+    "local_sha256": "e19ac7d32d62bcb5244389827d56c3ca89859ad080bcf608bdffc4e676286240",
+    "source": "Vendor/Hilbert10/Internal/RegisterMachinePair.lean",
+    "source_sha256": "f73629bd899f1297659bfcf3044064dec8e74b2e21c6f21e7a986a063209ae6a"
+  },
+  "Hilbert10.Internal.RegisterMachinePairing": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/RegisterMachinePairing.lean",
+    "local_sha256": "6a0f026cf0a8ae12642830a765d3a12319a91239b70ed26d9706993924fd5a8f",
+    "source": "Vendor/Hilbert10/Internal/RegisterMachinePairing.lean",
+    "source_sha256": "163d498983b4b10ad6c9f723243bad71d8a9d4bb240beb9f54b9a20cc6e9c0e2"
+  },
+  "Hilbert10.Internal.RegisterMachineRealises": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/RegisterMachineRealises.lean",
+    "local_sha256": "250ad0017b820c90862720ed75186cc08fa2a658fb1e48cc2cf9539b504eff75",
+    "source": "Vendor/Hilbert10/Internal/RegisterMachineRealises.lean",
+    "source_sha256": "b7cff8fd9d9166ee6888a041b4dc6ae7c9702ce014be47c95e03f4b3e41a401f"
+  },
+  "Hilbert10.Internal.RegisterMachineUnpair": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/RegisterMachineUnpair.lean",
+    "local_sha256": "e7a7e43864f4ee7678ddf60d3bb9e768a018207009f35d3734aa8b00f9f17e8b",
+    "source": "Vendor/Hilbert10/Internal/RegisterMachineUnpair.lean",
+    "source_sha256": "b3e617a70716da637134709affc560de5352ac3b33c72e3d8f6c40903369e001"
+  },
+  "Hilbert10.Internal.RunWidth": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/RunWidth.lean",
+    "local_sha256": "9c76f20b602724b08f732689e30eb2c5c821a2e1a77629b1dcad413503294628",
+    "source": "Vendor/Hilbert10/Internal/RunWidth.lean",
+    "source_sha256": "5304a80e9aaff78d46bd8d3780ffb3d39a0dba64dd02a37843e176e99973f52b"
+  },
+  "Hilbert10.Internal.SelectorMask": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/SelectorMask.lean",
+    "local_sha256": "92f5a702e6e3024b2be21e51745408ccf69ee1d92e8f3c023603871f4b3118e1",
+    "source": "Vendor/Hilbert10/Internal/SelectorMask.lean",
+    "source_sha256": "abfb3df4e51e4ef74029104ac509a7d60bc8bd89ae68e39029883fc04056e790"
+  },
+  "Hilbert10.Internal.SelectorRegs": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/SelectorRegs.lean",
+    "local_sha256": "94585cc0b25cc4502604cbc3165a1851c51a7c92c4f8aea4a40e79cba7f82987",
+    "source": "Vendor/Hilbert10/Internal/SelectorRegs.lean",
+    "source_sha256": "62929bd1802ee59135d376be1d4af0d35cfa0a821424322b8a0d2ff122d768c7"
+  },
+  "Hilbert10.Internal.SelectorRegsDioph": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/SelectorRegsDioph.lean",
+    "local_sha256": "e84e2971c30d4886b56d387c541294cce2d5eced184f84aece0b2268c6218478",
+    "source": "Vendor/Hilbert10/Internal/SelectorRegsDioph.lean",
+    "source_sha256": "87856cd981a5310f5a6d836d68f439d4cff3f5023951ce47eeda90fc025d81be"
+  },
+  "Hilbert10.Internal.SelectorRegsGlobal": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/SelectorRegsGlobal.lean",
+    "local_sha256": "2a049b4cc90f6e1c18ed0b8da9f40be888afc6bd805a7a39709c2b5a453a500a",
+    "source": "Vendor/Hilbert10/Internal/SelectorRegsGlobal.lean",
+    "source_sha256": "7e34e20742a602cb7a5fd039f72f214d9ea7d03e5224daabc4bb236f858164b9"
+  },
+  "Hilbert10.Internal.TupleCoding": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Internal/TupleCoding.lean",
+    "local_sha256": "1745db6c8e9ccba463be95bc6536fadaa3f6637a050106a64b381882f24f8bb4",
+    "source": "Vendor/Hilbert10/Internal/TupleCoding.lean",
+    "source_sha256": "a67d3c05699c580774831781297366f31b2aab5f5ec4cf1d6b72338ffd8ce6d3"
+  },
+  "Hilbert10.NatSolvable": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/NatSolvable.lean",
+    "local_sha256": "a709fc71374cb549ab997e5c846ff3a65e79f626e07a8b65eee7b6bd36de9120",
+    "source": "Vendor/Hilbert10/NatSolvable.lean",
+    "source_sha256": "aa5be842553fd9366617b4af97c9be2c8a9ef514593f139d840d6d8c75ae2510"
+  },
+  "Hilbert10.NormalForm": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/NormalForm.lean",
+    "local_sha256": "e3496357f479e48b4f28354d976f61595aae1abe68f1be52e0aa696b9cbc9173",
+    "source": "Vendor/Hilbert10/NormalForm.lean",
+    "source_sha256": "016386790ba856937fc4e103e3373d981dc1aae440baec48170455ad7cc1bec3"
+  },
+  "Hilbert10.PolyBridge": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/PolyBridge.lean",
+    "local_sha256": "686d3fd81598e7905abfb1463c2e9af97e17c86688715efe86d5b1517be01a0e",
+    "source": "Vendor/Hilbert10/PolyBridge.lean",
+    "source_sha256": "a9af9283da458afe61f5c73f2c011b5fce874166ac52d54376469d687a18367c"
+  },
+  "Hilbert10.PolynomialCode": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/PolynomialCode.lean",
+    "local_sha256": "7bdddf1d28804bdb6cbbcc7c1b9fe199f327bf6355d875f00b6fb37560628b33",
+    "source": "Vendor/Hilbert10/PolynomialCode.lean",
+    "source_sha256": "3a6b2a1254faf45159bbb500e12821f7666f4a62ab6ca0bcf40d0d455e0b6369"
+  },
+  "Hilbert10.PolynomialCodeComp": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/PolynomialCodeComp.lean",
+    "local_sha256": "a84d07e916693bf0931691de0b60b8ea239c7e08de0d56f16a3b588133f5df3f",
+    "source": "Vendor/Hilbert10/PolynomialCodeComp.lean",
+    "source_sha256": "f427f9c440693161cb25389bdd7ab18938fc6ebd014fa445e9fb0e2893c61cd1"
+  },
+  "Hilbert10.PolynomialCodeDenote": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/PolynomialCodeDenote.lean",
+    "local_sha256": "b07cca267cf374240f1f4b475c28c5beecd7dc85df4e6bb50c859b122b0b0101",
+    "source": "Vendor/Hilbert10/PolynomialCodeDenote.lean",
+    "source_sha256": "9180a04df783f8ecb8a4a0839bba6031251dd1aa609a4f1adf01c2cf7fe6127b"
+  },
+  "Hilbert10.PolynomialCodeInt": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/PolynomialCodeInt.lean",
+    "local_sha256": "655caa3977a66560f9a18a58267ee57ff5052515603bf522d441c940e9da278c",
+    "source": "Vendor/Hilbert10/PolynomialCodeInt.lean",
+    "source_sha256": "6e9112f4758d6153587a2069c270e776058a1b3b7f7262e9234c6d7939b9179d"
+  },
+  "Hilbert10.PolynomialCodePrimcodable": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/PolynomialCodePrimcodable.lean",
+    "local_sha256": "cd094d3775ff40ca8c60acce8b515e330b95148526380827c51b50ecb8e1c382",
+    "source": "Vendor/Hilbert10/PolynomialCodePrimcodable.lean",
+    "source_sha256": "d3518371a19174b04bf8e206e1bc6a964b0fddbf92dbac0ec3ed25ae8ed61d23"
+  },
+  "Hilbert10.Specialization": {
+    "git_commit": "28eea9b3d16de729affffac7ca5adb4ee4b70c1c",
+    "local": "OpenSwitch/Vendor/Hilbert10/Specialization.lean",
+    "local_sha256": "e2e4ce1ad90e65569f61def3c03384a39cc011403ff3d0f7929661fb9f379cd9",
+    "source": "Vendor/Hilbert10/Specialization.lean",
+    "source_sha256": "fc5cfa639c71eff6d14f43698528bf0836313a4b02089c30113f69f0d4a6047b"
+  }
+}

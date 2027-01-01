@@ -1,10 +1,14 @@
 # The exact complexity of stabilizing continuous-time linear systems by open-loop switching
 
+[![Lean formal verification](https://github.com/h-lu/continuous-switching-stabilizability-complexity-public/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/continuous-switching-stabilizability-complexity-public/actions/runs/52763126988)
+
+**Formalization scope:** Principal theorems A–C and supporting statements: all 38 selected ordered targets in 12 groups passed official verification. [official run](https://github.com/h-lu/continuous-switching-stabilizability-complexity-public/actions/runs/52763126988).
+
 **Haibo Lu** · Shanghai Institute of Technology · 24 December 2026
 
 [Read the 34-page paper](paper/paper.pdf) · [LaTeX source](paper/paper.tex) · [Reproduce the finite checks](checks/README.md) · [File checksums](SHA256SUMS)
 
-[![Lean formal verification](https://github.com/h-lu/continuous-switching-stabilizability-complexity-public/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/continuous-switching-stabilizability-complexity-public/actions/workflows/lean.yml)
+
 
 ## The problem and why it matters
 
@@ -40,7 +44,7 @@ A separate five-dimensional construction makes even a strict promised gap (optim
 
 Read Theorem A and its pointwise comparison in Section 3 for the direct connection to the classical conjecture. Sections 4–5 prove the one-piece versus two-piece complexity boundary. Sections 7–9 explain the arithmetic encoding and the five-dimensional continuous-flow projection construction. Section 6 gives the planar decision algorithm. Appendix B gives reproducible rational polygon inequalities.
 
-The paper proves the universal mathematical claims. The accompanying Python checks independently replay finite algebraic identities, arithmetic encodings, and rational polygon certificates; they are not a substitute for the full infinite-word proof. The final manuscript has undergone three rounds of independent review and an unchanged final author read. **No complete Lean formalization or Palomar registration is claimed yet.** Formalization may be developed on a separate branch without changing the frozen paper.
+The paper proves the universal mathematical claims. The accompanying Python checks independently replay finite algebraic identities, arithmetic encodings, and rational polygon certificates; they are not a substitute for the full infinite-word proof. The final manuscript has undergone three rounds of independent review and an unchanged final author read. The principal and selected supporting Lean formalization is verified as described below; no Palomar registry acceptance is claimed.
 
 ## Licenses and attribution
 
